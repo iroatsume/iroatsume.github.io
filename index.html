@@ -245,7 +245,7 @@ h2 .no{font-family:"Noto Sans JP",sans-serif;font-size:11.5px;font-weight:900;le
 .count b{color:var(--accent);font-size:16px}
 
 /* product grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:20px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:20px 16px;grid-auto-flow:dense}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.card .bd{padding:12px}.btn{font-size:12px;padding:10px 2px}.price{font-size:16px}}
 @keyframes card-in{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
 .card{background:var(--card);border:2px solid var(--line);border-radius:24px;overflow:hidden;
@@ -260,8 +260,10 @@ h2 .no{font-family:"Noto Sans JP",sans-serif;font-size:11.5px;font-weight:900;le
 .tags{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:800;letter-spacing:.04em}
 .tag{display:inline-flex;align-items:center;gap:5px;background:var(--chip);border-radius:99px;padding:4px 11px;color:var(--sub)}
 .tag i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
-.brand{overflow-wrap:anywhere;font-size:11.5px;color:var(--sub);font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
-.name{font-size:14px;font-weight:700;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.brand{font-size:11.5px;color:var(--sub);font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name{font-size:14px;font-weight:700;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:calc(14px * 1.55 * 2)}
 .price{margin-top:auto;padding-top:10px;font-size:20px;font-weight:900;color:var(--accent);letter-spacing:.01em}
 .price s{color:var(--sub);font-size:13px;font-weight:500;margin-right:7px}
 .price .off{color:#fff;background:var(--accent);font-size:11.5px;font-weight:900;margin-left:8px;
@@ -408,13 +410,39 @@ input[type=range]{accent-color:var(--accent);width:130px;min-height:2.25rem}
   border-radius:18px;padding:13px 16px;margin:0 0 18px;font-size:14px;font-weight:700;line-height:1.75}
 .notice .pin{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));
   color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;margin-top:1px}
-.card.real{border-color:var(--gold);border-width:2.5px}
+.card.real{border-color:var(--gold);border-width:2.5px;box-shadow:0 8px 24px rgba(245,166,35,.20)}
 .card .real-badge{position:absolute;top:10px;left:10px;z-index:3;background:linear-gradient(90deg,var(--accent),var(--accent2));
   color:#fff;font-size:11px;font-weight:900;letter-spacing:.06em;padding:5px 12px;border-radius:99px;
   box-shadow:0 5px 14px rgba(255,90,90,.45);transform:rotate(-2deg)}
-.card .moshimo-wrap{position:relative;background:#fff;padding:34px 8px 8px;overflow:hidden;min-height:120px}
-.card .moshimo-wrap img{max-width:100%;height:auto}
-.card .moshimo-wrap *{max-width:100%}
+.card .moshimo-wrap{position:relative;background:#fff;padding:32px 0 0;overflow:hidden;min-height:120px;
+  display:flex;flex-direction:column;flex:1}
+/* Moshimo easy-link renders a fixed horizontal layout (160px image + 180px
+   buttons) that overflows a product card. The embed code itself is untouched;
+   these outer rules restack the rendered card vertically so the product name
+   and both shop buttons always fit the card width. */
+.card .moshimo-wrap div.easyLink-box{display:flex;flex-direction:column;flex:1;max-width:100%;margin:0;padding:6px 16px 2px;
+  border:none;box-sizing:border-box;background:#fff}
+.card .moshimo-wrap div.easyLink-box div.easyLink-img{height:auto;margin:0;position:relative}
+.card .moshimo-wrap div.easyLink-box div.easyLink-img::before{display:none}
+.card .moshimo-wrap div.easyLink-box div.easyLink-img p.easyLink-img-box{
+  position:relative;width:100%;height:190px;display:flex;justify-content:center;align-items:center}
+.card .moshimo-wrap div.easyLink-box div.easyLink-img p.easyLink-img-box span>img{
+  max-width:100%;max-height:190px}
+.card .moshimo-wrap div.easyLink-box div.easyLink-info{width:auto;margin-top:12px;
+  flex:1;display:flex;flex-direction:column}
+.card .moshimo-wrap div.easyLink-box div.easyLink-info p.easyLink-info-name{
+  font-size:13px;line-height:1.55;margin-bottom:0;overflow-wrap:anywhere;
+  min-height:calc(13px * 1.55 * 4)}
+.card .moshimo-wrap div.easyLink-box div.easyLink-info p.easyLink-info-btn{
+  display:block;margin-top:auto;padding-top:12px}
+.card .moshimo-wrap div.easyLink-box div.easyLink-info p.easyLink-info-btn a{
+  width:100%;height:42px;margin:0 0 8px;font-size:13.5px;box-sizing:border-box;border-radius:99px}
+/* real-card footer: the moshimo block already shows the full product name,
+   so our own body is just tags + price on one line and the try-on button */
+.card.real .bd{flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 16px 16px}
+.card.real .bd .name{display:none}
+.card.real .bd .price{margin:0 0 0 auto;padding:0;font-size:19px}
+.card.real .bd .actions{flex-basis:100%;margin-top:4px}
 .tag.sample{background:transparent;border:1.5px dashed var(--line-strong)}
 /* photo buttons */
 .photo-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
@@ -450,7 +478,16 @@ input[type=range]{accent-color:var(--accent);width:130px;min-height:2.25rem}
   .btn{min-height:44px;font-size:13px}
   .card .bd{padding:11px 11px 13px}
   .name{font-size:13px}
-  .card .moshimo-wrap{padding:32px 4px 4px}
+  .card .moshimo-wrap{padding:30px 0 0}
+  /* real products get the full row on phones so the shop buttons and
+     product name stay readable instead of squeezing into a half column */
+  .card.real{grid-column:1/-1}
+  .card .moshimo-wrap div.easyLink-box{padding:6px 14px 2px}
+  .card .moshimo-wrap div.easyLink-box div.easyLink-img p.easyLink-img-box{height:210px}
+  .card .moshimo-wrap div.easyLink-box div.easyLink-img p.easyLink-img-box span>img{max-height:210px}
+  .card .moshimo-wrap div.easyLink-box div.easyLink-info p.easyLink-info-name{
+    font-size:13.5px;min-height:calc(13.5px * 1.55 * 3)}
+  .card.real .bd{padding:8px 14px 14px}
   body{font-size:15px}
   .hero p{font-size:15px}
 }
