@@ -302,6 +302,51 @@ input[type=range]{accent-color:var(--accent);width:130px;min-height:2.25rem}
   animation:confetti-fall linear forwards}
 @keyframes confetti-fall{to{transform:translateY(108vh) rotate(720deg);opacity:.9}}
 
+/* color columns */
+.column-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px;margin-top:6px}
+@media(max-width:560px){.column-grid{grid-template-columns:1fr}}
+.column-card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px 22px 20px;
+  display:flex;flex-direction:column;gap:10px;min-width:0;text-align:left;width:100%;
+  transition:transform .3s cubic-bezier(.34,1.6,.64,1),box-shadow .3s,border-color .25s}
+.column-card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:var(--pop-shadow);border-color:var(--line-strong)}
+.column-card .meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:.05em}
+.column-card .meta .ball{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.16);flex:none;
+  box-shadow:inset -4px -5px 9px rgba(0,0,0,.16),inset 4px 5px 8px rgba(255,255,255,.5)}
+.column-card .cat{background:var(--chip);border-radius:99px;padding:3px 11px}
+.column-card h3{margin:0;font-size:17px;line-height:1.55;font-weight:800;overflow-wrap:anywhere}
+.column-card p{margin:0;font-size:13.5px;line-height:1.8;color:var(--sub);font-weight:500}
+.column-card .more{margin-top:auto;padding-top:6px;font-size:13px;font-weight:900;color:var(--accent)}
+.column-reader{display:none;background:var(--card);border:2px solid var(--line);border-radius:28px;
+  padding:34px clamp(20px,5vw,52px);margin-top:22px;box-shadow:0 6px 22px rgba(43,42,107,.06)}
+.column-reader.show{display:block;animation:card-in .45s cubic-bezier(.22,1.4,.36,1) both}
+.column-reader .back{border:2px solid var(--line);background:var(--surface);border-radius:99px;
+  padding:8px 18px;font-weight:800;font-size:13px;transition:all .2s}
+.column-reader .back:hover{border-color:var(--accent);color:var(--accent)}
+.column-reader article{max-width:44em;margin:0 auto}
+.column-reader .a-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 10px;
+  font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:.05em}
+.column-reader .a-meta .ball{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.16);
+  box-shadow:inset -5px -6px 10px rgba(0,0,0,.16),inset 5px 6px 9px rgba(255,255,255,.5)}
+.column-reader h3.a-title{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-size:clamp(23px,4vw,32px);
+  line-height:1.45;margin:0 0 8px;font-weight:800;overflow-wrap:anywhere}
+.column-reader .a-lead{font-size:15.5px;line-height:1.95;color:var(--sub);font-weight:600;margin:14px 0 6px}
+.column-reader h4{font-size:17.5px;font-weight:900;margin:32px 0 10px;display:flex;align-items:center;gap:10px}
+.column-reader h4::before{content:"";width:13px;height:13px;border-radius:50%;flex:none;background:var(--rainbow)}
+.column-reader article p{font-size:15px;line-height:2.05;margin:0 0 16px;overflow-wrap:anywhere}
+.column-reader .a-cta{margin-top:30px;background:var(--surface);border:2px dashed var(--line-strong);
+  border-radius:22px;padding:22px;text-align:center}
+.column-reader .a-cta p{margin:0 0 14px;font-weight:800;font-size:14.5px;line-height:1.8}
+.column-reader .a-cta button{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:none;
+  border-radius:99px;padding:13px 30px;font-weight:900;font-size:14.5px;box-shadow:0 9px 22px rgba(255,90,90,.38);
+  transition:transform .22s cubic-bezier(.34,1.8,.64,1)}
+.column-reader .a-cta button:hover{transform:translateY(-3px) scale(1.03)}
+.column-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:44em;margin:26px auto 0}
+.column-nav button{border:2px solid var(--line);background:var(--surface);border-radius:99px;
+  padding:10px 20px;font-weight:800;font-size:13px;transition:all .2s;max-width:100%}
+.column-nav button:hover{border-color:var(--accent);color:var(--accent)}
+.column-nav button:disabled{opacity:.4;cursor:default}
+.column-nav button:disabled:hover{border-color:var(--line);color:inherit}
+
 /* footer */
 .site-footer{border-top:5px solid transparent;border-image:var(--rainbow) 1;background:var(--surface);margin-top:20px}
 .site-footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-top:40px;padding-bottom:34px}
@@ -325,6 +370,7 @@ input[type=range]{accent-color:var(--accent);width:130px;min-height:2.25rem}
       <a href="#colors">カラーから探す</a>
       <a href="#consult">色の相談</a>
       <a href="#photo-check">写真で確認</a>
+      <a href="#columns">色コラム</a>
     </nav>
   </div>
 </div>
@@ -340,6 +386,7 @@ input[type=range]{accent-color:var(--accent);width:130px;min-height:2.25rem}
       <a href="#colors" data-genre-link="clothing">服</a>
       <a href="#consult">置き場所から相談</a>
       <a href="#photo-check">写真で相性確認</a>
+      <a href="#columns">色コラム</a>
     </nav>
   </div>
 </header>
@@ -418,6 +465,148 @@ input[type=range]{accent-color:var(--accent);width:130px;min-height:2.25rem}
     </div>
     <div class="score" id="score" aria-live="polite"></div>
   </div>
+  <h2 id="columns"><span class="no">COLUMN</span>色コラム</h2>
+  <p class="lead">色の選び方で、お部屋の印象も毎日の気分もぐっと変わります。家具・雑貨・服に使える色のコツを、テーマごとにまとめたコラムです。気になる記事をタップすると全文が読めます。</p>
+  <div class="column-grid" id="columnGrid">
+    <button class="column-card" type="button" data-open-column="1"><span class="meta"><span class="ball" style="background:#e9c33c"></span><span class="cat">リビング</span><time datetime="2026-12-20">2026年12月20日</time></span><h3>暗いリビングを明るくする色の選び方</h3><p>北向きで日が入りにくい部屋でも、色の力で明るさは取り戻せます。白・黄・淡いピンクの使い分けを紹介します。</p><span class="more">記事を読む →</span></button>
+    <button class="column-card" type="button" data-open-column="2"><span class="meta"><span class="ball" style="background:#2e5fa3"></span><span class="cat">寝室</span><time datetime="2026-12-20">2026年12月20日</time></span><h3>寝室を落ち着かせる色</h3><p>よく眠れる部屋は、色から作れます。青・緑・ベージュを中心に、心が静まる寝室づくりの基本を解説します。</p><span class="more">記事を読む →</span></button>
+    <button class="column-card" type="button" data-open-column="3"><span class="meta"><span class="ball" style="background:#c73e2e"></span><span class="cat">家具</span><time datetime="2026-12-20">2026年12月20日</time></span><h3>赤い家具を取り入れるコツ</h3><p>主役級の赤も、置き方次第で上品に決まります。面積の目安と、合わせると失敗しない色の組み合わせとは。</p><span class="more">記事を読む →</span></button>
+    <button class="column-card" type="button" data-open-column="4"><span class="meta"><span class="ball" style="background:#2e5fa3"></span><span class="cat">雑貨</span><time datetime="2026-12-20">2026年12月20日</time></span><h3>青い雑貨で涼しげな部屋に</h3><p>暑い季節や日差しの強い部屋に。青の濃淡を使い分けて、体感温度まで下げる涼やかなコーディネート術。</p><span class="more">記事を読む →</span></button>
+    <button class="column-card" type="button" data-open-column="5"><span class="meta"><span class="ball" style="background:#d8c3a5"></span><span class="cat">部屋づくり</span><time datetime="2026-12-20">2026年12月20日</time></span><h3>ベージュで失敗しない部屋づくり</h3><p>万能だけど、のっぺりしがちなベージュ。濃淡と素材感でメリハリをつける、鉄板の組み立て方を紹介します。</p><span class="more">記事を読む →</span></button>
+    <button class="column-card" type="button" data-open-column="6"><span class="meta"><span class="ball" style="background:#2b2724"></span><span class="cat">家具</span><time datetime="2026-12-20">2026年12月20日</time></span><h3>黒い家具が重く見えない工夫</h3><p>引き締め上手な黒を、圧迫感なく置くには。脚の高さ、余白、合わせる色の3つの工夫で軽やかに。</p><span class="more">記事を読む →</span></button>
+    <button class="column-card" type="button" data-open-column="7"><span class="meta"><span class="ball" style="background:#ffffff"></span><span class="cat">服・雑貨</span><time datetime="2026-12-20">2026年12月20日</time></span><h3>白い服・雑貨の汚れ対策と合わせ方</h3><p>清潔感の白を長くきれいに。黄ばみ・汚れを防ぐ日々のお手入れと、色合わせで垢抜けるコツをまとめました。</p><span class="more">記事を読む →</span></button>
+    <button class="column-card" type="button" data-open-column="8"><span class="meta"><span class="ball" style="background:#e58bb1"></span><span class="cat">コーディネート</span><time datetime="2026-12-20">2026年12月20日</time></span><h3>ピンクを大人っぽく使う方法</h3><p>甘くなりすぎないピンクの選び方。くすみピンクとグレー・黒・ベージュの組み合わせで上品に仕上げます。</p><span class="more">記事を読む →</span></button>
+    <button class="column-card" type="button" data-open-column="9"><span class="meta"><span class="ball" style="background:#e9c33c"></span><span class="cat">玄関・キッチン</span><time datetime="2026-12-20">2026年12月20日</time></span><h3>黄色で元気な玄関・キッチンに</h3><p>家の顔である玄関と、毎日のキッチンに黄色を。明るく迎えて、食欲もそそる取り入れ方を紹介します。</p><span class="more">記事を読む →</span></button>
+    <button class="column-card" type="button" data-open-column="10"><span class="meta"><span class="ball" style="background:#5d8a4a"></span><span class="cat">植物・家具</span><time datetime="2026-12-20">2026年12月20日</time></span><h3>緑の植物と合う家具の色</h3><p>観葉植物がもっと映える家具選び。木・白・ベージュ・黒、それぞれの相性と鉢の色の考え方を解説します。</p><span class="more">記事を読む →</span></button>
+  </div>
+
+  <div class="column-reader" id="columnReader" aria-live="polite">
+    <button class="back" type="button" id="columnBack">← コラム一覧へ戻る</button>
+    <article id="column-1" data-column-article="1" hidden>
+      <div class="a-meta"><span class="ball" style="background:#e9c33c"></span><span>リビング</span><time datetime="2026-12-20">2026年12月20日</time></div>
+      <h3 class="a-title">暗いリビングを明るくする色の選び方</h3>
+      <p class="a-lead">北向きの部屋や、窓が小さいリビングは、昼間でもどこか薄暗く感じがちです。でも照明を増やす前に、色を見直すだけで部屋の明るさは大きく変わります。ポイントは「光を反射する色」と「明るく感じる色」を、面積の大きいものから順に取り入れることです。</p>
+      <h4>まずは白とベージュで光を受け止める</h4>
+      <p>部屋の明るさを決めるのは、壁・天井・床・カーテン・ラグといった面積の大きな部分です。ここに白や明るいベージュを使うと、わずかな自然光や照明の光が反射して、部屋全体に回ります。逆に、大きなソファやラグが濃い色だと、光を吸い込んでしまうため、実際以上に暗く感じられます。家具を買い替えなくても、ソファに明るい色のカバーやクッションを足し、床に淡い色のラグを敷くだけで印象はかなり変わります。真っ白が冷たく感じる場合は、生成りやアイボリーなど、少し黄みのある白を選ぶと温かみが出て、暗い部屋でもほっとする雰囲気になります。</p>
+      <h4>黄色と淡いピンクで「明るさ」を足す</h4>
+      <p>白だけでは無機質になってしまうので、明るさを感じさせる暖色をアクセントに加えましょう。黄色は色の中でいちばん明度が高く、光そのものを連想させる色です。クッションや花瓶、絵画のフレームなど、目に入る位置に置くと、部屋の空気がぱっと明るくなります。淡いピンクもおすすめで、肌の色をきれいに見せる効果があるため、リビングで過ごす人の表情まで明るく見えます。ただし暖色を増やしすぎると落ち着かなくなるので、部屋全体の1割程度を目安に、2〜3か所に分けて置くのがコツです。</p>
+      <h4>避けたい色と、照明との組み合わせ</h4>
+      <p>暗いリビングで避けたいのは、黒や濃い茶色、深い青など、面積の大きい家具への暗色の多用です。使うなら小物や脚の細い家具など、シルエットが軽いものに絞りましょう。また、色と照明はセットで考えるのが大切です。電球色の温かい光はベージュや黄色と相性が良く、昼白色は白や青みのある色をきれいに見せます。カーテンは光を通すレースを内側に使い、窓まわりをふさがないことも忘れずに。色・光・窓の3つを整えれば、暗かったリビングが、長居したくなる明るい場所に変わります。</p>
+      <div class="a-cta"><p>明るい色の家具・雑貨・服をまとめて見てみませんか？</p><button type="button" data-column-color="yellow">黄色のアイテムを探す</button></div>
+    </article>
+    <article id="column-2" data-column-article="2" hidden>
+      <div class="a-meta"><span class="ball" style="background:#2e5fa3"></span><span>寝室</span><time datetime="2026-12-20">2026年12月20日</time></div>
+      <h3 class="a-title">寝室を落ち着かせる色</h3>
+      <p class="a-lead">寝室は、1日の終わりに心と体を休める場所です。実は色には、気持ちを高ぶらせたり、静めたりする働きがあります。よく眠れない、寝つきが悪いと感じたら、寝具やカーテンの色を見直してみてください。落ち着く色の基本は、青・緑・ベージュの3色です。</p>
+      <h4>青は「静けさ」をつくる色</h4>
+      <p>青は心拍数や血圧を落ち着かせると言われる、リラックスの代表色です。深いネイビーは夜の静けさを連想させ、寝室に深い眠りの雰囲気をもたらします。ただし部屋全体を濃い青にすると重く感じるので、寝具やクッション、カーテンなど、布ものに取り入れるのがおすすめです。淡い水色やグレイッシュブルーは、爽やかさを保ちながら気持ちを静めてくれるので、朝の目覚めもすっきりします。青と白の組み合わせは清潔感があり、夏の寝室にもぴったりです。</p>
+      <h4>緑とベージュで安心感をプラス</h4>
+      <p>緑は自然を思い出させる色で、目の疲れを和らげ、心をほぐしてくれます。観葉植物を1鉢置くだけでも効果がありますし、セージグリーンやオリーブなど、くすんだ緑の寝具は大人っぽく落ち着いた印象になります。一方ベージュは、温かみと安心感のある色です。木の家具やベージュのリネンに包まれると、ほっと力が抜けていくのを感じられます。青・緑・ベージュは互いに相性が良く、この3色の中で組み立てれば失敗がありません。</p>
+      <h4>寝室で控えたい色と、光の工夫</h4>
+      <p>赤や鮮やかな黄色、蛍光色は気持ちを刺激する色なので、寝室の大きな面積には向きません。好きな色なら、クッション1つや小物など、目立たない量にとどめましょう。また、色と同じくらい大切なのが光です。就寝前は照明を落とし、温かい色の間接照明に切り替えると、青やベージュの落ち着きがさらに引き立ちます。色と光を整えた寝室は、ベッドに入った瞬間から「休むモード」に切り替えてくれます。</p>
+      <div class="a-cta"><p>落ち着く色のアイテムで、寝室を整えてみませんか？</p><button type="button" data-column-color="blue">青のアイテムを探す</button></div>
+    </article>
+    <article id="column-3" data-column-article="3" hidden>
+      <div class="a-meta"><span class="ball" style="background:#c73e2e"></span><span>家具</span><time datetime="2026-12-20">2026年12月20日</time></div>
+      <h3 class="a-title">赤い家具を取り入れるコツ</h3>
+      <p class="a-lead">赤い椅子やソファは、置いた瞬間に部屋の主役になります。元気で情熱的な色ですが、「強すぎて浮いてしまうのでは」と心配で手が出ない人も多いはず。実は赤は、面積と合わせる色を守れば、驚くほど上品に決まる色です。</p>
+      <h4>面積は「1点だけ」が鉄則</h4>
+      <p>赤い家具を取り入れる最初のコツは、主役を1点に絞ることです。赤いアームチェアを1脚置くなら、ソファやラグ、カーテンは白・ベージュ・グレーなどの落ち着いた色でそろえましょう。赤が視線を集めるので、まわりが静かなほど赤の美しさが際立ち、部屋全体もすっきり見えます。逆に赤い家具を2点以上置いたり、赤い小物をあちこちに散らしたりすると、部屋が騒がしくなってしまいます。目安は、部屋の見える面積の1割以下。小さな部屋ほど、赤は小ぶりな家具で試すのが安全です。</p>
+      <h4>合わせると失敗しない色</h4>
+      <p>赤と相性が良いのは、白・黒・ベージュ・木の色です。白と合わせれば爽やかでモダンに、黒と合わせれば引き締まった都会的な印象に、ベージュや木と合わせれば温かくクラシカルな雰囲気になります。青や緑は赤の反対側にある色で、組み合わせると互いを引き立て合いますが、両方とも強い色だとケンカしやすいので、どちらかを小物程度の量に抑えるのがコツです。赤の色味選びも大切で、鮮やかな真紅はモダンに、少し茶色を含んだレンガ色やワインレッドは落ち着いた大人っぽさが出ます。</p>
+      <h4>置き場所で印象が変わる</h4>
+      <p>赤い家具は、部屋の奥や窓際など、視線の先に置くと奥行きが生まれます。玄関に赤いスツールやベンチを置けば、帰宅した瞬間に元気をもらえる場所になりますし、ダイニングの椅子を1脚だけ赤にすると、食卓がぐっと華やかになります。赤は食欲をそそる色でもあるので、キッチンやダイニングとは特に相性が良いのです。まずはクッションや小ぶりな椅子から。赤のある暮らしは、思ったよりずっと取り入れやすく、毎日を少し元気にしてくれます。</p>
+      <div class="a-cta"><p>主役になる赤の家具・雑貨・服を見てみませんか？</p><button type="button" data-column-color="red">赤のアイテムを探す</button></div>
+    </article>
+    <article id="column-4" data-column-article="4" hidden>
+      <div class="a-meta"><span class="ball" style="background:#2e5fa3"></span><span>雑貨</span><time datetime="2026-12-20">2026年12月20日</time></div>
+      <h3 class="a-title">青い雑貨で涼しげな部屋に</h3>
+      <p class="a-lead">暑い日が続くと、部屋の中まで熱がこもって感じられます。そんなとき頼りになるのが青です。水や海、空を連想させる青は、見るだけで体感温度を下げてくれると言われています。大きな家具を替えなくても、雑貨を青に替えるだけで、部屋の空気は涼やかに変わります。</p>
+      <h4>濃淡を使い分けるのがポイント</h4>
+      <p>青とひと口に言っても、水色・ターコイズ・ネイビーなど濃淡はさまざまです。涼しさを出したいなら、まず明るい水色や淡いブルーを中心に使いましょう。クッションカバーやラグ、タオルなどの布ものを水色に替えると、光を受けて爽やかに見えます。そこにネイビーの小物を1〜2点足すと、引き締まって大人っぽい印象になります。全部を同じ青でそろえるより、濃淡をつけたほうが海のような奥行きが生まれ、単調になりません。</p>
+      <h4>素材でも涼しさは変わる</h4>
+      <p>色だけでなく素材も大切です。ガラスの花瓶やグラス、陶器の器など、透明感や冷たさを感じる素材の青は、涼しさが倍増します。夏の食卓に青い器を並べると、料理まで涼やかに見えるのは、日本の器文化でもおなじみの知恵です。リネンやコットンなど、風を通す素材の布ものも、見た目と手触りの両方で涼しさを運んでくれます。逆に、毛足の長いラグや厚手のブランケットは、青でも暑苦しく見えるので、季節に合わせて素材を選ぶことが大切です。</p>
+      <h4>白と合わせれば、もっと爽やかに</h4>
+      <p>青の涼しさをいちばん引き立てるのは白です。白い壁や家具に青い雑貨を置くと、リゾートのような爽やかさが生まれます。ベージュや木の色と合わせれば、ナチュラルで落ち着いた涼しさに。黄色を少しだけ足すと、夏の青空と太陽のような元気な組み合わせになります。青い雑貨は、季節の模様替えの入り口として手軽で効果的です。まずはクッションカバーや器など、毎日目にするものから替えてみてください。</p>
+      <div class="a-cta"><p>涼しげな青の雑貨・家具・服をまとめてチェック。</p><button type="button" data-column-color="blue">青のアイテムを探す</button></div>
+    </article>
+    <article id="column-5" data-column-article="5" hidden>
+      <div class="a-meta"><span class="ball" style="background:#d8c3a5"></span><span>部屋づくり</span><time datetime="2026-12-20">2026年12月20日</time></div>
+      <h3 class="a-title">ベージュで失敗しない部屋づくり</h3>
+      <p class="a-lead">ベージュは、どんな色とも合わせやすく、温かみのある万能カラーです。けれど「全部ベージュにしたら、のっぺりして地味になった」という声もよく聞きます。ベージュで失敗しないコツは、濃淡・素材・アクセントの3つにあります。</p>
+      <h4>ベージュの中に濃淡をつける</h4>
+      <p>ひと口にベージュと言っても、アイボリーに近い淡い色から、キャメルやモカのような濃い色まで幅があります。壁やカーテンは淡いベージュ、ソファは中間のベージュ、クッションやラグには濃いめのブラウン寄りベージュ、というように濃淡を散らすと、同じ色味でも立体感が生まれます。全部を同じベージュでそろえてしまうのが、のっぺり見えるいちばんの原因です。木の家具もベージュの仲間と考えて、明るい木と濃い木を混ぜると、自然なグラデーションになります。</p>
+      <h4>素材の質感でメリハリを</h4>
+      <p>色が近い分、素材の違いが効いてきます。リネンのざっくりした布、ウールのふんわりした質感、革のつや、木の木目、陶器のマットな質感。同じベージュでも質感が違えば、光の反射が変わって表情豊かに見えます。ベージュの部屋がホテルのように上品に見えるのは、この質感の重なりがあるからです。逆に、全部が同じような布地でそろっていると、安っぽく見えがちです。家具や雑貨を選ぶときは、色だけでなく手触りの違いも意識してみてください。</p>
+      <h4>アクセントは1色だけ、少しだけ</h4>
+      <p>ベージュの部屋を完成させるのは、ほんの少しのアクセントカラーです。緑の観葉植物、黒いフレームの絵、青いクッション1つ。色を1つに絞って少量置くと、ベージュの温かさが引き立ち、部屋に視線の行き先ができます。アクセントを増やしすぎるとベージュの落ち着きが消えてしまうので、全体の1割以下が目安です。季節ごとにアクセントだけを替えれば、春はピンク、夏は青、秋は赤、冬は緑と、ベージュの部屋は一年中楽しめます。失敗しにくく、長く愛せる。それがベージュの部屋づくりの魅力です。</p>
+      <div class="a-cta"><p>温かみのあるベージュのアイテムを探してみませんか？</p><button type="button" data-column-color="beige">ベージュのアイテムを探す</button></div>
+    </article>
+    <article id="column-6" data-column-article="6" hidden>
+      <div class="a-meta"><span class="ball" style="background:#2b2724"></span><span>家具</span><time datetime="2026-12-20">2026年12月20日</time></div>
+      <h3 class="a-title">黒い家具が重く見えない工夫</h3>
+      <p class="a-lead">黒い家具は部屋を引き締め、高級感を出してくれます。けれど大きな黒いソファや棚は、置き方を間違えると圧迫感の原因にもなります。黒を軽やかに見せる工夫は、脚・余白・合わせる色の3つです。</p>
+      <h4>脚が見える家具を選ぶ</h4>
+      <p>黒い家具が重く見えるのは、床にべったり置かれて、大きな黒い塊に見えるからです。脚があって床が見えるデザインなら、視線が下を抜けるので、同じ黒でもぐっと軽やかに見えます。ソファやキャビネットを選ぶときは、脚の高さが10cm以上あるものを選ぶと、掃除もしやすく、部屋も広く感じられます。細い金属の脚や、木の脚と組み合わさった黒い家具は、重さと軽さのバランスが良く、取り入れやすい選択肢です。</p>
+      <h4>まわりに余白と明るい色を</h4>
+      <p>黒い家具のまわりには、白やベージュなど明るい色の余白をつくりましょう。壁が白ければ黒い棚は絵のように映えますし、明るい色のラグの上に黒い椅子を置けば、輪郭がきれいに際立ちます。逆に、黒い家具を並べて置いたり、暗い色の壁の前に置いたりすると、黒同士が溶け合って重い印象になります。黒い家具は部屋に1〜2点まで。その周囲は明るく保つ。これが黒を上品に見せる基本です。</p>
+      <h4>質感と光でやわらげる</h4>
+      <p>真っ黒でつやのある素材は強い印象になりますが、マットな質感や、少しグレーを含んだ墨色、木目が見える黒は、やわらかく馴染みます。布張りの黒いソファに、ベージュや白のクッションやブランケットを重ねるのも効果的で、黒の面積が減って表情が和らぎます。また、黒い家具の近くに照明や観葉植物を置くと、光と緑が黒を引き立て、重さではなく深みとして感じられます。黒は、使い方次第で部屋をいちばん格好よく見せてくれる色です。</p>
+      <div class="a-cta"><p>引き締め上手な黒の家具・雑貨・服を見てみませんか？</p><button type="button" data-column-color="black">黒のアイテムを探す</button></div>
+    </article>
+    <article id="column-7" data-column-article="7" hidden>
+      <div class="a-meta"><span class="ball" style="background:#ffffff"></span><span>服・雑貨</span><time datetime="2026-12-20">2026年12月20日</time></div>
+      <h3 class="a-title">白い服・雑貨の汚れ対策と合わせ方</h3>
+      <p class="a-lead">白い服や雑貨は、清潔感があってどんな色にも合わせやすい反面、汚れや黄ばみが気になって出番が減りがちです。少しの工夫で、白は長くきれいに保てます。お手入れと色合わせ、両方のコツを紹介します。</p>
+      <h4>汚れは「ついた直後」が勝負</h4>
+      <p>白い服の汚れ対策でいちばん大切なのは、汚れたらすぐ対処することです。食べこぼしや泥はねは、乾く前なら水で叩くように拭くだけでかなり落ちます。外出先では携帯用のシミ取りを持っておくと安心です。洗濯では、白いものだけを分けて洗い、蛍光増白剤入りの洗剤や酸素系漂白剤をときどき使うと、白さが長持ちします。黄ばみの原因は、皮脂や汗が繊維に残ること。襟や脇は洗濯前に部分洗いをし、しっかりすすぐことが予防になります。保管するときは、洗ってからしまうことと、湿気の少ない場所に置くことも忘れずに。</p>
+      <h4>雑貨の白は素材で選ぶ</h4>
+      <p>白い雑貨は、素材によって汚れのつきやすさが違います。陶器やガラス、琺瑯は拭くだけで汚れが落ちるので、白でも扱いやすい素材です。布製の白いクッションやラグは、カバーが外して洗えるものを選ぶと安心です。革や合皮の白いバッグは、防水・防汚スプレーを最初にかけておくと、汚れが染み込みにくくなります。白い家具は、ほこりが目立ちにくい半面、傷や汚れが目立つので、置く場所と使い方を考えて選ぶと長く愛用できます。</p>
+      <h4>白を垢抜けさせる色合わせ</h4>
+      <p>白い服を着るときは、合わせる色で印象が大きく変わります。白×ベージュは上品でやさしく、白×黒はきりっとモダンに、白×青は爽やかで清潔感が増します。全身白のコーディネートは、素材の質感を変えることで奥行きが出ます。白いトップスに赤い小物を1点足すと、視線が集まって華やかに。白は他の色を引き立てる「余白」の色でもあるので、好きな色と組み合わせて自由に楽しめます。きれいに保つ工夫と合わせ方の工夫で、白はもっと頼れる色になります。</p>
+      <div class="a-cta"><p>清潔感のある白の服・雑貨・家具をチェック。</p><button type="button" data-column-color="white">白のアイテムを探す</button></div>
+    </article>
+    <article id="column-8" data-column-article="8" hidden>
+      <div class="a-meta"><span class="ball" style="background:#e58bb1"></span><span>コーディネート</span><time datetime="2026-12-20">2026年12月20日</time></div>
+      <h3 class="a-title">ピンクを大人っぽく使う方法</h3>
+      <p class="a-lead">ピンクは優しく華やかな色ですが、「甘くなりすぎる」「年齢に合わないかも」とためらう人も多い色です。実はピンクは、色味の選び方と合わせる色次第で、驚くほど大人っぽく上品に使えます。</p>
+      <h4>くすみピンクを選ぶ</h4>
+      <p>大人っぽいピンクの鍵は、灰色やベージュを少し含んだ「くすみピンク」です。スモーキーピンク、ダスティピンク、モーヴピンクなどと呼ばれる色は、鮮やかさが抑えられている分、落ち着いた印象になり、肌にも馴染みます。鮮やかなショッキングピンクは元気で華やかですが、面積が大きいと強く見えるので、小物や差し色に使うのがおすすめです。服なら、くすみピンクのニットやブラウスは、顔まわりを明るく見せながら上品に決まります。家具や雑貨でも、くすみピンクの椅子やクッションは、部屋に優しい華やかさを足してくれます。</p>
+      <h4>合わせる色で印象をコントロール</h4>
+      <p>ピンクを大人っぽくする合わせ方は、グレー・黒・ベージュ・白との組み合わせです。グレーと合わせれば洗練された印象に、黒と合わせれば甘さが引き締まって都会的に、ベージュと合わせれば温かく上品に、白と合わせれば爽やかな華やかさになります。逆に、ピンク×水色やピンク×黄色など、パステル同士の組み合わせは可愛らしい印象が強くなるので、大人っぽくしたいときは避けるのが無難です。デニムの青とピンクも相性が良く、カジュアルに着こなせます。</p>
+      <h4>面積は控えめに、質感で格上げ</h4>
+      <p>ピンクの面積は、全体の2〜3割までに抑えると上品にまとまります。服ならトップスかボトムスのどちらか一方、部屋ならクッションや花瓶、椅子1脚など。シルクやサテンの光沢、ウールのふんわり感、陶器のマットな質感など、素材の良さがピンクを格上げしてくれます。ピンクは、顔色を明るく見せ、気持ちを前向きにしてくれる色です。年齢を理由に避けるのはもったいない。くすみピンクから、少しずつ取り入れてみてください。</p>
+      <div class="a-cta"><p>大人っぽいピンクの服・雑貨・家具を探してみませんか？</p><button type="button" data-column-color="pink">ピンクのアイテムを探す</button></div>
+    </article>
+    <article id="column-9" data-column-article="9" hidden>
+      <div class="a-meta"><span class="ball" style="background:#e9c33c"></span><span>玄関・キッチン</span><time datetime="2026-12-20">2026年12月20日</time></div>
+      <h3 class="a-title">黄色で元気な玄関・キッチンに</h3>
+      <p class="a-lead">黄色は太陽の色。明るさと元気を運んでくれるので、家の顔である玄関と、毎日の食事をつくるキッチンにぴったりの色です。小さな面積でも効果が大きいので、色を取り入れる最初の場所としてもおすすめです。</p>
+      <h4>玄関に黄色で、帰宅が楽しみに</h4>
+      <p>玄関は、家に入って最初に目にする場所であり、お客さまを迎える場所でもあります。ここに黄色があると、ぱっと明るく、歓迎されているような気持ちになります。黄色い花を飾る、黄色いスツールや傘立てを置く、ドアマットやクッションを黄色にする。どれも手軽な方法です。風水でも黄色は金運や社交運を高める色と言われ、玄関に置く花として人気があります。ただし玄関全体を黄色にすると落ち着かなくなるので、白や木の色をベースに、黄色は1〜2点のアクセントにとどめましょう。暗い玄関ほど、黄色の明るさが効きます。</p>
+      <h4>キッチンでは食欲と清潔感を</h4>
+      <p>黄色は食欲をそそる色としても知られています。キッチンに黄色い器やタオル、鍋つかみ、エプロンを取り入れると、料理の時間が楽しくなり、食卓も明るくなります。レモンやミモザをモチーフにした雑貨は、季節感もあって人気です。白いキッチンに黄色を足すと清潔感と明るさが両立し、木のキッチンに足すと温かくナチュラルな印象になります。冷蔵庫に黄色いマグネットやメモを貼るだけでも、視界が明るくなります。</p>
+      <h4>黄色の色味の選び方</h4>
+      <p>黄色にも、レモンのような鮮やかな黄、卵のような温かい黄、マスタードのような落ち着いた黄があります。元気で爽やかにしたい玄関には鮮やかな黄を、落ち着いたキッチンにはマスタードやからし色を選ぶと馴染みます。黄色は面積が小さいほど上品に見える色なので、まずは花や小物から試してみてください。毎日の「ただいま」と「いただきます」が、少し元気になるはずです。</p>
+      <div class="a-cta"><p>元気な黄色の雑貨・家具・服をまとめて見てみませんか？</p><button type="button" data-column-color="yellow">黄色のアイテムを探す</button></div>
+    </article>
+    <article id="column-10" data-column-article="10" hidden>
+      <div class="a-meta"><span class="ball" style="background:#5d8a4a"></span><span>植物・家具</span><time datetime="2026-12-20">2026年12月20日</time></div>
+      <h3 class="a-title">緑の植物と合う家具の色</h3>
+      <p class="a-lead">観葉植物を置くと、部屋に命が吹き込まれたように生き生きします。けれど、植物が映えるかどうかは、まわりの家具の色でも変わります。緑と相性の良い家具の色を知っておくと、植物も部屋も、どちらも美しく見えます。</p>
+      <h4>木・白・ベージュは鉄板の組み合わせ</h4>
+      <p>緑と最も相性が良いのは、木の色、白、ベージュです。木の家具と緑は、森の中のような自然な調和が生まれ、ナチュラルな部屋の基本になります。白い壁や家具の前に緑を置くと、葉の形と色がくっきり際立ち、清潔感のある爽やかさが出ます。ベージュは緑の鮮やかさをやわらげ、温かく落ち着いた印象にしてくれます。この3色をベースにした部屋なら、どんな植物を置いても失敗しません。鉢の色も、素焼きや白、ベージュなど自然な色を選ぶと、植物と家具の橋渡しをしてくれます。</p>
+      <h4>黒と合わせれば、植物がアートになる</h4>
+      <p>黒い家具や壁の前に緑を置くと、葉の緑が鮮やかに浮かび上がり、植物そのものがアート作品のように見えます。モダンで都会的な部屋に植物を取り入れたい人におすすめの組み合わせです。ただし黒が多い部屋は暗く感じやすいので、植物の近くに照明を置いて葉に光を当てると、緑がさらに美しく見えます。グレーの家具とも相性が良く、洗練された印象になります。</p>
+      <h4>避けたい組み合わせと、緑の量</h4>
+      <p>鮮やかな赤やピンク、紫など、強い色の家具のそばに緑を置くと、色同士が主張し合って落ち着かなくなることがあります。使う場合は、植物との距離を空けるか、どちらかの面積を小さくしましょう。また、緑は部屋の1〜2割程度が心地よい量と言われます。大きな植物を1鉢置くか、小さな鉢を数か所に分けるか、部屋の広さに合わせて選びましょう。家具の色と植物の緑が調和した部屋は、深呼吸したくなるような安らぎをくれます。</p>
+      <div class="a-cta"><p>植物と合う緑の家具・雑貨・服を探してみませんか？</p><button type="button" data-column-color="green">緑のアイテムを探す</button></div>
+    </article>
+    <div class="column-nav">
+      <button type="button" id="columnPrev">← 前の記事</button>
+      <button type="button" id="columnNext">次の記事 →</button>
+    </div>
+  </div>
 </main>
 <footer class="site-footer">
   <div class="inner cols">
@@ -431,6 +620,7 @@ input[type=range]{accent-color:var(--accent);width:130px;min-height:2.25rem}
         <li><a href="#colors">カラーから探す</a></li>
         <li><a href="#consult">置きたい場所から色を相談する</a></li>
         <li><a href="#photo-check">写真で相性を確認する</a></li>
+        <li><a href="#columns">色コラムを読む</a></li>
       </ul>
     </div>
     <div>
@@ -440,7 +630,7 @@ input[type=range]{accent-color:var(--accent);width:130px;min-height:2.25rem}
   </div>
   <div class="footer-note">
     <div class="inner">
-      <span class="pr">PR</span>現在はサンプル商品24点を表示しています。楽天・もしもアフィリエイトの接続後に、売れ筋ランキングの商品へ差し替えられます。価格は2026年12月20日時点の表示です。
+      <span class="pr">PR</span>現在はサンプル商品24点を表示しています。楽天・もしもアフィリエイトの接続後に、売れ筋ランキングの商品へ差し替えられます。価格は2026年12月20日時点の表示です。<br>Amazonのアソシエイトとして、いろあつめは適格販売により収入を得ています。
     </div>
   </div>
 </footer>
@@ -932,6 +1122,43 @@ document.querySelectorAll("[data-genre-link]").forEach(function(a){
     if (b) b.click();
   });
 });
+</script>
+<script>
+/* ---- color columns: list -> full article ---- */
+(function(){
+  var reader = document.getElementById("columnReader");
+  var articles = Array.prototype.slice.call(document.querySelectorAll("[data-column-article]"));
+  var prev = document.getElementById("columnPrev"), next = document.getElementById("columnNext");
+  var current = 0;
+  function openColumn(n, scroll){
+    current = Math.max(1, Math.min(articles.length, n));
+    articles.forEach(function(a){ a.hidden = Number(a.dataset.columnArticle) !== current; });
+    reader.classList.add("show");
+    prev.disabled = current <= 1;
+    next.disabled = current >= articles.length;
+    prev.textContent = current > 1 ? "← 前の記事" : "← 前の記事";
+    next.textContent = current < articles.length ? "次の記事 →" : "次の記事 →";
+    if (scroll !== false) reader.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  document.querySelectorAll("[data-open-column]").forEach(function(b){
+    b.addEventListener("click", function(){ openColumn(Number(b.dataset.openColumn)); });
+  });
+  prev.addEventListener("click", function(){ if (current > 1) openColumn(current - 1); });
+  next.addEventListener("click", function(){ if (current < articles.length) openColumn(current + 1); });
+  document.getElementById("columnBack").addEventListener("click", function(){
+    reader.classList.remove("show");
+    document.getElementById("columns").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  document.querySelectorAll("[data-column-color]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.colors = {}; state.colors[b.dataset.columnColor] = true;
+      render();
+      document.getElementById("palette").scrollIntoView({behavior:"smooth", block:"center"});
+    });
+  });
+  var m = /^#column-(\d+)$/.exec(location.hash || "");
+  if (m) openColumn(Number(m[1]), false);
+})();
 </script>
 </body>
 </html>
