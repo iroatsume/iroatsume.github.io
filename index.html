@@ -310,10 +310,19 @@ h2 .no{font-family:"Noto Sans JP",sans-serif;font-size:11.5px;font-weight:900;le
 .count{color:var(--sub);font-size:14px;margin:20px 0 14px;font-weight:600}
 .count b{color:var(--accent);font-size:16px}
 
-/* product grid: Pinterest-style masonry — cards keep their natural
-   height and pack into columns instead of lining up in equal rows */
-.grid{column-width:250px;column-gap:16px}
-@media(max-width:560px){.card.real{contain-intrinsic-size:auto 540px}.grid{column-count:2;column-width:auto;column-gap:10px}.card .bd{padding:12px}.btn{font-size:12px;padding:10px 2px}.price{font-size:16px}}
+/* product grid: every sort (おすすめ順 / 価格が安い順 / 価格が高い順)
+   reads left-to-right, top-to-bottom — first row left to right, then
+   the next row. CSS columns (masonry) would fill the whole left
+   column first, so the second card would sit below the first instead
+   of beside it; a plain grid places cards in DOM order across each
+   row. Row-mates stretch to one height and the price is pushed to
+   the bottom, so prices line up across a row for easy comparison. */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:18px 16px}
+.grid .card{margin:0}
+.grid .card .bd{flex:1}
+.grid .price{margin-top:auto}
+.grid .empty{grid-column:1/-1}
+@media(max-width:560px){.card.real{contain-intrinsic-size:auto 540px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.card .bd{padding:12px}.btn{font-size:12px;padding:10px 2px}.price{font-size:16px}}
 @keyframes card-in{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
 .card{background:var(--card);border:2px solid var(--line);border-radius:24px;overflow:hidden;
   display:flex;flex-direction:column;min-width:0;width:100%;margin:0 0 18px;
@@ -350,7 +359,7 @@ h2 .no{font-family:"Noto Sans JP",sans-serif;font-size:11.5px;font-weight:900;le
 .empty{column-span:all;text-align:center;color:var(--sub);padding:52px 0;line-height:1.9;
   border:2.5px dashed var(--line-strong);border-radius:24px;background:var(--surface);font-weight:700}
 /* cards already seen once do not replay the entrance animation when
-   paging / filtering moves them around in the masonry columns */
+   paging / filtering moves them around in the grid */
 .card.no-anim{animation:none}
 /* moshimo cards below the fold: let the browser skip rendering them
    until they approach the viewport (outer layout only — the embed
@@ -676,7 +685,7 @@ html.modal-lock,body.modal-lock{overflow:hidden;overscroll-behavior:none}
   .card .bd{padding:11px 11px 13px}
   .name{font-size:13px}
   .card .moshimo-wrap{padding:6px 0 0}
-  /* real products sit in the same 2-column masonry as everything else;
+  /* real products sit in the same 2-column grid as everything else;
      tighter insets keep the photo, name and shop buttons readable */
   .card .moshimo-wrap div.easyLink-box{padding:6px 12px 2px}
   .card.real .bd{padding:8px 12px 14px}
@@ -3373,6 +3382,10 @@ function safeHttpsUrl(u){
 function safeImgSrc(u){
   u = String(u||"");
   if (/^assets\/[A-Za-z0-9._\/-]+$/.test(u)) return u;
+  /* the published page inlines the older local copies (p.local /
+     p.alts) as data URIs — those are same-origin for canvas purposes
+     and must stay usable as cutout candidates */
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(u)) return u;
   try { var x = new URL(u); return x.protocol === "https:" ? x.href : ""; }
   catch(e){ return ""; }
 }
@@ -3518,11 +3531,11 @@ function render(keepVisible){
     empty.innerHTML = "この組み合わせの商品はありません。<br>色やジャンルを変更すると、別の商品が表示されます。";
     grid.appendChild(empty);
   } else {
-    /* masonry uses CSS columns, where the flex/grid `order` property
-       has no effect — so put the cards in DOM order matching the
-       chosen sort (shown first, hidden real cards last). Moving a
-       card node keeps the rendered moshimo embed and its listeners
-       intact. */
+    /* put the cards in DOM order matching the chosen sort (shown
+       first, hidden real cards last): the grid lays DOM order out
+       left-to-right, top-to-bottom for every sort, おすすめ順
+       included. Moving a card node keeps the rendered moshimo embed
+       and its listeners intact. */
     var shownCards = shown.map(function(e){ return e.card; });
     var hiddenReal = Array.prototype.slice.call(grid.querySelectorAll(".card.real"))
       .filter(function(card){ return shownRealCards.indexOf(card) === -1; });
@@ -3632,7 +3645,10 @@ function selectProduct(p, open, trigger){
   /* fall back to the Rakuten thumbnail whenever the local copy 404s,
      so the popup thumbnail never stays a white square */
   imgFallback(selectedEl.querySelector("img"), [p.local, p.img]);
-  setOverlayImage(p);
+  /* compute the cutout only when the popup is actually opened — the
+     initial preset selection at page load must not burn CPU or probe
+     alternate copies for a popup nobody has opened yet */
+  if (open) setOverlayImage(p);
   if (roomPalette) showScore();
   if (open) openPhotoModal(trigger);
 }
@@ -3732,8 +3748,10 @@ function setOverlayImage(p){
   if (p.local && p.local !== localSrc) candidates[0].sources.push({src:p.local, cors:false});
   if (p.img && p.img !== p.local && p.img !== localSrc) candidates[0].sources.push({src:p.img, cors:true});
   /* 2nd / 3rd product photos, same-origin copies next to the main one.
-     They are probed with a HEAD request first (see loadCandidate) so a
-     product without those copies never logs a 404 image error. */
+     A quick HEAD check avoids a 404 image error where those copies
+     do not exist yet, but it is only a pre-check: if it stalls or
+     fails, existence is judged by loading the image itself (see
+     loadCandidate), so it can never hold up the cutout decision. */
   var eid = productEid(p);
   if (eid){
     candidates.push({alt:true, sources:[{src:"assets/products/" + eid + "-2.jpg", cors:false, probe:true}]});
@@ -3751,57 +3769,106 @@ function setOverlayImage(p){
     /* keep the main image unless an alternate is clearly better */
     return (primary && best.score <= primary.score + 0.04) ? primary : best;
   }
-  (function next(i){
-    if (token !== overlayToken) return;
-    if (i >= candidates.length){
-      var chosen = pickBest(results);
-      var decision = chosen ? {src:chosen.dataUrl, alt:chosen.alt} : null;
-      if (!decision){
-        /* colour fallback: judge by the product's colour tag on the
-           same candidate images (already loaded, no re-fetch) */
-        var colorResults = results.map(function(r){
-          if (!r || !r.img) return null;
-          var cr = null;
-          try { cr = analyzeColorCutout(r.img, p.color, strength); } catch(e){}
-          if (cr) cr.alt = r.alt;
-          return cr;
-        });
-        var colorChosen = pickBest(colorResults);
-        if (colorChosen) decision = {src:colorChosen.dataUrl, alt:colorChosen.alt, colorBased:true};
-      }
-      cutoutCache[key] = decision;
-      apply(decision);
-      return;
+  /* Evaluate candidates in parallel and show the first passing
+     cutout as soon as it is ready — the main image is normally
+     already cached from the card / thumbnail, so the placement is a
+     cutout from the moment the room photo appears, instead of
+     waiting for every alternate to load and be analysed (on a phone
+     that took seconds, and a stalled alternate left the plain card
+     in place). When all candidates settle, the best one wins under
+     the usual margin; colour fallback runs only if none passed. */
+  var settled = 0, provisionalSrc = null;
+  function finish(){
+    var chosen = pickBest(results);
+    var decision = chosen ? {src:chosen.dataUrl, alt:chosen.alt} : null;
+    if (!decision){
+      /* colour fallback: judge by the product's colour tag on the
+         same candidate images (already loaded, no re-fetch) */
+      var colorResults = results.map(function(r){
+        if (!r || !r.img) return null;
+        var cr = null;
+        try { cr = analyzeColorCutout(r.img, p.color, strength); } catch(e){}
+        if (cr) cr.alt = r.alt;
+        return cr;
+      });
+      var colorChosen = pickBest(colorResults);
+      if (colorChosen) decision = {src:colorChosen.dataUrl, alt:colorChosen.alt, colorBased:true};
     }
-    loadCandidate(candidates[i].sources, 0, p.color, strength, function(result, img){
-      if (result){ result.alt = candidates[i].alt; result.img = img || null; }
+    cutoutCache[key] = decision;
+    if (!decision || decision.src !== provisionalSrc) apply(decision);
+  }
+  candidates.forEach(function(cand, i){
+    loadCandidate(cand.sources, 0, p.color, strength, function(result, img){
+      if (result){ result.alt = cand.alt; result.img = img || null; }
       results[i] = result;
-      next(i + 1);
+      if (result && result.ok && !provisionalSrc && token === overlayToken){
+        provisionalSrc = result.dataUrl;
+        apply({src:result.dataUrl, alt:cand.alt});
+      } else if (i === 0 && result && !result.ok && result.img &&
+                 !provisionalSrc && token === overlayToken){
+        /* scene main photo: try the colour-based cutout right away
+           instead of after every alternate has settled */
+        try {
+          var cr0 = analyzeColorCutout(result.img, p.color, strength);
+          if (cr0 && cr0.ok){
+            provisionalSrc = cr0.dataUrl;
+            apply({src:cr0.dataUrl, alt:false, colorBased:true});
+          }
+        } catch(e){}
+      }
+      if (++settled === candidates.length) finish();
     });
-  })(0);
+  });
 }
 function loadCandidate(sources, i, colorKey, strength, done){
   if (i >= sources.length){ done(null, null); return; }
   var src = safeImgSrc(sources[i].src);
   if (!src){ loadCandidate(sources, i + 1, colorKey, strength, done); return; }
   function load(){
-    var img = new Image();
-    if (sources[i].cors) img.crossOrigin = "anonymous";
-    img.onload = function(){
-      try { done(analyzeCutout(img, colorKey, strength), img); }
-      catch(e){ loadCandidate(sources, i + 1, colorKey, strength, done); }
-    };
-    img.onerror = function(){ loadCandidate(sources, i + 1, colorKey, strength, done); };
-    img.src = src;
+  var img = new Image();
+  if (sources[i].cors) img.crossOrigin = "anonymous";
+  var finished = false;
+  /* a source that neither loads nor errors (stalled connection,
+     blocked request) must not hold up the decision forever */
+  var timer = setTimeout(function(){
+    if (finished) return;
+    finished = true;
+    loadCandidate(sources, i + 1, colorKey, strength, done);
+  }, 6000);
+  img.onload = function(){
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    try { done(analyzeCutout(img, colorKey, strength), img); }
+    catch(e){ loadCandidate(sources, i + 1, colorKey, strength, done); }
+  };
+  img.onerror = function(){
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    loadCandidate(sources, i + 1, colorKey, strength, done);
+  };
+  img.src = src;
   }
-  /* optional same-origin copies (<eid>-2/-3.jpg) may not exist for
-     every product yet: probe first so a missing copy is skipped
-     quietly instead of surfacing as a broken-image error */
   if (sources[i].probe && window.fetch){
+    var probed = false;
+    var probeTimer = setTimeout(function(){
+      if (probed) return;
+      probed = true;
+      load();
+    }, 1500);
     fetch(src, {method:"HEAD"}).then(function(res){
+      if (probed) return;
+      probed = true;
+      clearTimeout(probeTimer);
       if (res.ok) load();
       else loadCandidate(sources, i + 1, colorKey, strength, done);
-    }).catch(function(){ loadCandidate(sources, i + 1, colorKey, strength, done); });
+    }).catch(function(){
+      if (probed) return;
+      probed = true;
+      clearTimeout(probeTimer);
+      load();
+    });
   } else {
     load();
   }
