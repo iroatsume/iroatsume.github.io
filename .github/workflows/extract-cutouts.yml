@@ -2,7 +2,7 @@ name: extract-cutouts
 on:
   push:
     paths:
-      - 'assets-cutouts.zip'
+      - 'assets-cutouts-*.zip'
 permissions:
   contents: write
 jobs:
@@ -13,10 +13,9 @@ jobs:
       - name: Unzip cutout PNGs
         run: |
           mkdir -p assets/cutouts
-          unzip -o assets-cutouts.zip -d assets/cutouts
-          rm assets-cutouts.zip .github/workflows/extract-cutouts.yml
+          for z in assets-cutouts-*.zip; do unzip -o "$z" -d assets/cutouts; rm "$z"; done
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "切り抜きPNG95件追加"
+          git commit -m "切り抜きPNG追加" || echo "nothing to commit"
           git push
