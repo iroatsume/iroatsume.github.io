@@ -1,0 +1,22 @@
+name: extract-cutouts
+on:
+  push:
+    paths:
+      - 'assets-cutouts.zip'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip cutout PNGs
+        run: |
+          mkdir -p assets/cutouts
+          unzip -o assets-cutouts.zip -d assets/cutouts
+          rm assets-cutouts.zip .github/workflows/extract-cutouts.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "切り抜きPNG95件追加"
+          git push
