@@ -1,10 +1,13 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5YHNGK3W4Y"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5YHNGK3W4Y');</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://dn.msmstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://thumbnail.image.rakuten.co.jp https://i.moshimo.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://dn.msmstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://thumbnail.image.rakuten.co.jp https://i.moshimo.com https://www.google-analytics.com https://*.google-analytics.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="icon" href="data:," />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -310,19 +313,26 @@ h2 .no{font-family:"Noto Sans JP",sans-serif;font-size:11.5px;font-weight:900;le
 .count{color:var(--sub);font-size:14px;margin:20px 0 14px;font-weight:600}
 .count b{color:var(--accent);font-size:16px}
 
-/* product grid: every sort (おすすめ順 / 価格が安い順 / 価格が高い順)
-   reads left-to-right, top-to-bottom — first row left to right, then
-   the next row. CSS columns (masonry) would fill the whole left
-   column first, so the second card would sit below the first instead
-   of beside it; a plain grid places cards in DOM order across each
-   row. Row-mates stretch to one height and the price is pushed to
-   the bottom, so prices line up across a row for easy comparison. */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:18px 16px}
-.grid .card{margin:0}
-.grid .card .bd{flex:1}
-.grid .price{margin-top:auto}
-.grid .empty{grid-column:1/-1}
-@media(max-width:560px){.card.real{contain-intrinsic-size:auto 540px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.card .bd{padding:12px}.btn{font-size:12px;padding:10px 2px}.price{font-size:16px}}
+/* product grid: Pinterest-style staggered cards — each card keeps
+   its own natural height (a short product name makes a short card,
+   with no blank space stretched inside it), while every sort
+   (おすすめ順 / 価格が安い順 / 価格が高い順) still reads
+   left-to-right, top-to-bottom. CSS columns would fill the whole
+   left column first, so instead the grid uses tiny 4px auto rows
+   and JS gives each card a row span matching its content height
+   (see layoutGrid). Default sparse auto-flow then places cards in
+   DOM order, each next card tucking under the shortest column so
+   far, and card tops never move back up — sorting the visible
+   cards by (top, left) always gives the chosen sort order.
+   align-items:start keeps a card at its natural height inside its
+   span, so measuring it never reads stretched blank space. */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));
+  --row-gap:18px;column-gap:16px;row-gap:0;grid-auto-rows:4px;align-items:start}
+/* default span approximates a card until JS measures the real
+   height on the first frame, so cards never flash overlapped */
+.grid .card{margin:0;grid-row-end:span 150}
+.grid .empty{grid-column:1/-1;grid-row-end:span 40}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));--row-gap:12px;column-gap:10px}.card .bd{padding:12px}.btn{font-size:12px;padding:10px 2px}.price{font-size:16px}}
 @keyframes card-in{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
 .card{background:var(--card);border:2px solid var(--line);border-radius:24px;overflow:hidden;
   display:flex;flex-direction:column;min-width:0;width:100%;margin:0 0 18px;
@@ -361,10 +371,11 @@ h2 .no{font-family:"Noto Sans JP",sans-serif;font-size:11.5px;font-weight:900;le
 /* cards already seen once do not replay the entrance animation when
    paging / filtering moves them around in the grid */
 .card.no-anim{animation:none}
-/* moshimo cards below the fold: let the browser skip rendering them
-   until they approach the viewport (outer layout only — the embed
-   code itself is untouched). Paged-out cards get display:none. */
-.card.real{content-visibility:auto;contain-intrinsic-size:auto 640px}
+/* No content-visibility on cards: the staggered grid measures each
+   card's real content height to set its row span, and a skipped
+   off-screen card would report a guessed height instead, leaving
+   gaps or overlaps. Paging (32 at a time) plus lazy photos keep
+   the page light; paged-out cards get display:none. */
 /* load more: products appear 32 at a time, up to 192 */
 .more-wrap{margin:30px auto 6px;text-align:center;max-width:460px}
 .more-wrap[hidden]{display:none}
@@ -531,14 +542,24 @@ input[type=range]{accent-color:var(--accent);width:130px;min-height:2.25rem}
    handle layout fit — restacking the fixed horizontal card vertically so
    nothing overflows the product card. The product name is shown in full
    (no truncation) and the shop buttons keep Moshimo's standard shape,
-   size and colors.
+   height and colors; only their width is stretched to the card's inner
+   width, because Moshimo's PC stylesheet fixes it at 180px, which left
+   the buttons narrow and left-aligned inside a PC card.
+   Whitespace: the button paragraph holds a 1px impression image and a
+   space before each button, which in block layout forms a ~22px empty
+   line box above and between the buttons; font-size/line-height 0 on
+   that paragraph removes those empty lines (the buttons set their own
+   font size). The empty maker/model paragraphs likewise lose the
+   margins Moshimo gives them, so no blank bands remain in the card.
    Image fit: Moshimo's own stylesheet gives the photo area a fixed
    height (240px, or a square ::before spacer on phones) with the photo
    absolutely positioned inside a flex box, which squashed photos
    vertically in a narrow card. So the photo area is put back in normal
    flow with height:auto and the photo sized by width only — its
    aspect ratio is never forced. */
-.card .moshimo-wrap div.easyLink-box{display:block;max-width:100%;margin:0;padding:6px 16px 2px;
+/* 15px side padding + the box's 1px border lines the name and buttons
+   up with the photo and the footer, which inset 16px */
+.card .moshimo-wrap div.easyLink-box{display:block;max-width:100%;margin:0;padding:6px 15px 2px;
   box-sizing:border-box}
 .card .moshimo-wrap div.easyLink-box div.easyLink-img{height:auto;margin:0;position:relative}
 .card .moshimo-wrap div.easyLink-box div.easyLink-img::before{content:none;padding-top:0}
@@ -550,18 +571,22 @@ input[type=range]{accent-color:var(--accent);width:130px;min-height:2.25rem}
 .card .moshimo-wrap div.easyLink-box div.easyLink-img p.easyLink-img-box span>img{
   width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:1/1;object-fit:contain;flex:none}
 .card .moshimo-wrap div.easyLink-box div.easyLink-info{width:auto;margin-top:12px;display:block}
+.card .moshimo-wrap div.easyLink-box div.easyLink-info p.easyLink-info-maker,
+.card .moshimo-wrap div.easyLink-box div.easyLink-info p.easyLink-info-model{margin:0}
 .card .moshimo-wrap div.easyLink-box div.easyLink-info p.easyLink-info-name{
   overflow-wrap:anywhere}
 .card .moshimo-wrap div.easyLink-box div.easyLink-info p.easyLink-info-btn{
-  display:block;margin-top:12px;padding-top:0}
+  display:block;margin-top:10px;padding-top:0;font-size:0;line-height:0}
 .card .moshimo-wrap div.easyLink-box div.easyLink-info p.easyLink-info-btn a{
-  max-width:100%;margin:0 0 8px;box-sizing:border-box}
+  width:100%;max-width:100%;margin:0 0 8px;box-sizing:border-box}
+.card .moshimo-wrap div.easyLink-box div.easyLink-info p.easyLink-info-btn a:last-of-type{
+  margin-bottom:0}
 /* real-card footer: the moshimo block already shows the full product name,
    so our own body is just tags + price on one line and the try-on button */
-.card.real .bd{flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 16px 16px}
+.card.real .bd{flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 16px 12px}
 .card.real .bd .name{display:none}
 .card.real .bd .price{margin:0 0 0 auto;padding:0;font-size:19px}
-.card.real .bd .actions{flex-basis:100%;margin-top:4px}
+.card.real .bd .actions{flex-basis:100%;margin-top:0}
 
 /* product photo swipe: a separate gallery element placed before the
    moshimo embed inside each card. It shows the same product photos
@@ -600,8 +625,11 @@ input[type=range]{accent-color:var(--accent);width:130px;min-height:2.25rem}
 .ph-count{position:absolute;top:9px;right:9px;padding:2px 9px;border-radius:99px;
   background:rgba(35,32,58,.45);color:#fff;font-size:11px;font-weight:800;
   letter-spacing:.06em;line-height:1.6;pointer-events:none}
-html.gallery-ready .card.real:not(.no-gallery) .moshimo-wrap{padding-top:2px}
+html.gallery-ready .card.real:not(.no-gallery) .moshimo-wrap{padding-top:0}
 html.gallery-ready .card.real:not(.no-gallery) .moshimo-wrap div.easyLink-box div.easyLink-img{display:none}
+/* with the gallery photo above it, the embed's own photo area is gone,
+   so the name only needs a small gap under the gallery */
+html.gallery-ready .card.real:not(.no-gallery) .moshimo-wrap div.easyLink-box div.easyLink-info{margin-top:4px}
 @media(max-width:560px){.ph-gallery{margin:10px 12px 2px;border-radius:14px}}
 /* photo buttons */
 .photo-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
@@ -622,6 +650,7 @@ html.gallery-ready .card.real:not(.no-gallery) .moshimo-wrap div.easyLink-box di
 .stage .overlay.card-fallback{border-radius:18px;background:#fff;
   box-shadow:0 16px 36px rgba(0,0,0,.45),0 3px 10px rgba(0,0,0,.3);
   outline:3px solid rgba(255,255,255,.9);outline-offset:-3px}
+.controls input[type="range"]:disabled{opacity:.35}
 .cutout-note{font-size:12.5px;color:var(--sub);font-weight:700;margin-top:10px;display:none}
 .cutout-note.show{display:block}
 .privacy-note{font-size:12.5px;color:var(--sub);font-weight:700;line-height:1.7;margin:12px 2px 0}
@@ -687,8 +716,8 @@ html.modal-lock,body.modal-lock{overflow:hidden;overscroll-behavior:none}
   .card .moshimo-wrap{padding:6px 0 0}
   /* real products sit in the same 2-column grid as everything else;
      tighter insets keep the photo, name and shop buttons readable */
-  .card .moshimo-wrap div.easyLink-box{padding:6px 12px 2px}
-  .card.real .bd{padding:8px 12px 14px}
+  .card .moshimo-wrap div.easyLink-box{padding:6px 11px 2px}
+  .card.real .bd{padding:6px 12px 12px}
   body{font-size:15px}
   .hero p{font-size:15px}
 }
@@ -3113,7 +3142,7 @@ msmaflink({"n":"トミエコ Tomieco ナイロンメッシュのトートバッ�
   </div>
   <div class="footer-note">
     <div class="inner">
-      <span class="pr">PR</span>当サイトの商品は、もしもアフィリエイト経由の実際の商品です（毎日入れ替わります）。価格は掲載時点の表示で、最新価格はリンク先でご確認ください。<br>Amazonのアソシエイトとして、いろあつめは適格販売により収入を得ています。
+      <span class="pr">PR</span>当サイトの商品は、もしもアフィリエイト経由の実際の商品です（毎日入れ替わります）。価格は掲載時点の表示で、最新価格はリンク先でご確認ください。<br>Amazonのアソシエイトとして、いろあつめは適格販売により収入を得ています。<br>当サイトでは、アクセス状況の把握のためにGoogleアナリティクスを利用しています。データはCookieを使って匿名で収集されます。
     </div>
   </div>
 </footer>
@@ -3367,7 +3396,7 @@ var REAL_PRODUCTS = [
 /* Products are shown PAGE_SIZE at a time (32 -> 64 -> ... -> 192) so the page
    stays light as the catalogue grows toward 192 items: moshimo cards
    beyond the current page are hidden from the outside
-   (display:none + content-visibility) without touching the embed code.
+   (display:none) without touching the embed code.
    Changing colour / genre / sort resets to page 1. */
 var PAGE_SIZE = 32, MAX_VISIBLE = 192;
 var state = {colors:{}, genre:"all", sort:"pick", selected:REAL_PRODUCTS[0], visibleCount:PAGE_SIZE};
@@ -3477,6 +3506,58 @@ document.getElementById("sort").onchange = function(e){ state.sort = e.target.va
 var grid = document.getElementById("grid"), countEl = document.getElementById("count");
 var moreWrap = document.getElementById("moreWrap"), loadMoreBtn = document.getElementById("loadMore");
 var moreStatus = document.getElementById("moreStatus"), moreProgress = document.getElementById("moreProgress");
+
+/* ---- staggered (Pinterest-style) layout, order preserved ----
+   The grid's auto rows are 4px tall (CSS); each visible card gets a
+   row span covering its natural content height plus the vertical
+   gap, so a short card ends where its content ends and the next
+   card in that column starts right below it — no stretched blank
+   space inside any card. Sparse auto-flow (the default; NOT dense,
+   which would backfill earlier holes with later cards and break
+   the reading order) places cards in DOM order, so tops are
+   non-decreasing and left-to-right within a top: every sort still
+   reads left-to-right, top-to-bottom. Cards are align-items:start,
+   so a card's measured height is its content height regardless of
+   its current span, and changing a span never changes a card's own
+   height (no ResizeObserver feedback loop).
+   Recalculation triggers: render() (filter / sort / もっと見る),
+   any card's height changing (moshimo embed rendering its name and
+   shop buttons, the photo gallery being inserted, fonts arriving,
+   window resize changing column widths), image loads, and a few
+   delayed passes after first load for late embed rendering. */
+var layoutQueued = false;
+function layoutGrid(){
+  layoutQueued = false;
+  var cs = window.getComputedStyle(grid);
+  var unit = parseFloat(cs.gridAutoRows) || 4;
+  var gap = parseFloat(cs.getPropertyValue("--row-gap")) || 18;
+  grid.querySelectorAll(".card, .empty").forEach(function(el){
+    if (el.style.display === "none") return;
+    var h = el.getBoundingClientRect().height;
+    if (!h) return;
+    var span = Math.max(1, Math.ceil((h + gap) / unit));
+    var value = "span " + span;
+    if (el.style.gridRowEnd !== value) el.style.gridRowEnd = value;
+  });
+}
+function scheduleLayout(){
+  if (layoutQueued) return;
+  layoutQueued = true;
+  requestAnimationFrame(layoutGrid);
+}
+if (window.ResizeObserver){
+  var cardObserver = new ResizeObserver(scheduleLayout);
+  grid.querySelectorAll(".card").forEach(function(card){ cardObserver.observe(card); });
+}
+window.addEventListener("resize", scheduleLayout);
+window.addEventListener("orientationchange", scheduleLayout);
+/* image loads do not bubble, but they do capture */
+grid.addEventListener("load", scheduleLayout, true);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleLayout);
+window.addEventListener("load", function(){
+  scheduleLayout();
+  [300, 1000, 2500].forEach(function(ms){ setTimeout(scheduleLayout, ms); });
+});
 /* One sorted list of the static moshimo cards matching the filters.
    Paging then just slices this list. */
 function filteredEntries(){
@@ -3569,6 +3650,9 @@ function render(keepVisible){
         (total > MAX_VISIBLE ? "（表示は" + MAX_VISIBLE + "点までです）" : " — すべて表示しました");
     }
   }
+  /* visible set / DOM order just changed: refit the row spans so
+     the staggered layout has no gaps or overlaps */
+  scheduleLayout();
 }
 loadMoreBtn.addEventListener("click", function(){
   state.visibleCount = Math.min(MAX_VISIBLE, state.visibleCount + PAGE_SIZE);
@@ -3699,8 +3783,50 @@ function cutoutStrength(){
   var el = document.getElementById("cutoutStrength");
   return el ? Number(el.value) : 50;
 }
+/* Pre-cut transparent PNGs (assets/cutouts/<eid>.png) are the primary
+   placement image: shown immediately as the cutout, with no canvas
+   processing to wait for or depend on (in-browser canvas cutout did
+   not take effect in the user's real environment, leaving even a
+   white-background single-item photo as a rounded card). Only a
+   product whose PNG is missing falls back to the canvas cutout below
+   and then to the card. While a PNG is shown the strength slider is
+   disabled, since there is no canvas tolerance to steer. */
+var cutoutPngMissing = {};
 function setOverlayImage(p){
+  var eid = productEid(p);
+  var slider = document.getElementById("cutoutStrength");
+  if (!eid || cutoutPngMissing[eid]){
+    if (slider) slider.disabled = false;
+    setOverlayImageCanvas(p);
+    return;
+  }
   var token = ++overlayToken;
+  var pngSrc = "assets/cutouts/" + eid + ".png";
+  var note = document.getElementById("cutoutNote");
+  if (slider) slider.disabled = true;
+  overlay.classList.remove("card-fallback");
+  overlay.classList.add("cutout");
+  overlay.onload = function(){
+    if (token !== overlayToken) return;
+    overlay.onload = null; overlay.onerror = null;
+  };
+  overlay.onerror = function(){
+    if (token !== overlayToken) return;
+    overlay.onload = null; overlay.onerror = null;
+    cutoutPngMissing[eid] = true;
+    if (slider) slider.disabled = false;
+    setOverlayImageCanvas(p);
+  };
+  overlay.src = pngSrc;
+  if (note){
+    note.textContent = "商品を切り抜いて配置しています。ドラッグで移動できます。大きさ・角度・なじみ具合も調整できます。";
+    note.classList.toggle("show",
+      document.getElementById("stage").classList.contains("show"));
+  }
+}
+function setOverlayImageCanvas(p){
+  var token = ++overlayToken;
+  overlay.onload = null; overlay.onerror = null;
   var note = document.getElementById("cutoutNote");
   var strength = cutoutStrength();
   overlay.classList.remove("cutout");
@@ -4825,6 +4951,12 @@ document.querySelectorAll("[data-genre-link]").forEach(function(a){
       refreshIndicator();
     }
     var firstLoaded = false, pendingFailed = [];
+    /* first photo prefers the same-origin copy (assets/products/<eid>.jpg)
+       so cards still show the product if the Rakuten thumbnail is slow
+       or blocked; on error it swaps back to the Rakuten URL */
+    var embedEl = card.querySelector('[id^="msmaflink-"]');
+    var eid = embedEl ? embedEl.id.slice("msmaflink-".length) : "";
+    var localFirst = /^[A-Za-z0-9]+$/.test(eid) ? "assets/products/" + eid + ".jpg" : "";
     urls.forEach(function(url, i){
       var slide = document.createElement("div");
       slide.className = "ph-slide";
@@ -4843,6 +4975,10 @@ document.querySelectorAll("[data-genre-link]").forEach(function(a){
         rebuildDots();
       });
       img.addEventListener("error", function(){
+        if (i === 0 && localFirst && img.src.indexOf(localFirst) !== -1){
+          img.src = url; /* local copy missing: Rakuten thumbnail */
+          return;
+        }
         img.style.visibility = "hidden";
         if (i === 0) return; /* keep the fixed square area either way */
         if (firstLoaded) {
@@ -4852,7 +4988,7 @@ document.querySelectorAll("[data-genre-link]").forEach(function(a){
           pendingFailed.push(slide);
         }
       });
-      img.src = url;
+      img.src = (i === 0 && localFirst) ? localFirst : url;
       slide.appendChild(img);
       track.appendChild(slide);
     });
