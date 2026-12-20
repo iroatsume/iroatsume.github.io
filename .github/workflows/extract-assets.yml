@@ -1,0 +1,22 @@
+name: extract-assets
+on:
+  push:
+    paths:
+      - 'assets-alt.zip'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip product alt photos
+        run: |
+          mkdir -p assets/products
+          unzip -o assets-alt.zip -d assets/products
+          rm assets-alt.zip .github/workflows/extract-assets.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "別写真171件追加"
+          git push
