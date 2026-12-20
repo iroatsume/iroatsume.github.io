@@ -518,7 +518,7 @@ input[type=range]{accent-color:var(--accent);width:130px;min-height:2.25rem}
 
 /* footer */
 .site-footer{border-top:5px solid transparent;border-image:var(--rainbow) 1;background:var(--surface);margin-top:20px}
-.site-footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-top:40px;padding-bottom:34px}
+.site-footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:36px;padding-top:40px;padding-bottom:34px}
 .site-footer h3{font-size:13.5px;font-weight:900;letter-spacing:.1em;margin:0 0 14px}
 .site-footer p,.site-footer li{font-size:12.5px;color:var(--sub);line-height:1.9}
 .site-footer p{margin:0}
@@ -3359,6 +3359,34 @@ msmaflink({"n":"【SALE／20%OFF】le.coeur blanc 《WEB限定アイテム》ビ
       <h3>ご購入について</h3>
       <p>商品の購入は、リンク先の各店舗で行えます。価格・在庫・送料・届く時期は、リンク先の店舗ページで確認できます。</p>
     </div>
+    <div>
+      <h3>色別ページ</h3>
+      <ul>
+        <li><a href="color/red.html">赤い家具・雑貨・服</a></li>
+        <li><a href="color/blue.html">青い家具・雑貨・服</a></li>
+        <li><a href="color/green.html">緑の家具・雑貨・服</a></li>
+        <li><a href="color/yellow.html">黄色い家具・雑貨・服</a></li>
+        <li><a href="color/pink.html">ピンクの家具・雑貨・服</a></li>
+        <li><a href="color/black.html">黒い家具・雑貨・服</a></li>
+        <li><a href="color/white.html">白い家具・雑貨・服</a></li>
+        <li><a href="color/beige.html">ベージュの家具・雑貨・服</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>色コラム</h3>
+      <ul>
+        <li><a href="column/dark-living-room.html">暗いリビングを明るくする色の選び方</a></li>
+        <li><a href="column/bedroom-colors.html">寝室を落ち着かせる色</a></li>
+        <li><a href="column/red-furniture.html">赤い家具を取り入れるコツ</a></li>
+        <li><a href="column/blue-goods-cool-room.html">青い雑貨で涼しげな部屋に</a></li>
+        <li><a href="column/beige-room.html">ベージュで失敗しない部屋づくり</a></li>
+        <li><a href="column/black-furniture.html">黒い家具が重く見えない工夫</a></li>
+        <li><a href="column/white-clothes-care.html">白い服・雑貨の汚れ対策と合わせ方</a></li>
+        <li><a href="column/pink-adult-style.html">ピンクを大人っぽく使う方法</a></li>
+        <li><a href="column/yellow-entrance-kitchen.html">黄色で元気な玄関・キッチンに</a></li>
+        <li><a href="column/green-plants-furniture.html">緑の植物と合う家具の色</a></li>
+      </ul>
+    </div>
   </div>
   <div class="footer-note">
     <div class="inner">
@@ -4925,6 +4953,14 @@ function advise(){
 document.getElementById("advise").onclick = advise;
 renderPresets(consultMode);
 
+/* color pages link here as /?color=pink etc. */
+(function(){
+  var q = new URLSearchParams(location.search).get("color");
+  if (q && COLORS[q]) {
+    state.colors = {};
+    state.colors[q] = true;
+  }
+})();
 selectProduct(REAL_PRODUCTS[0], false);
 render();
 </script>
