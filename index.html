@@ -344,7 +344,7 @@ h2 .no{font-family:"Noto Sans JP",sans-serif;font-size:11.5px;font-weight:900;le
    height on the first frame, so cards never flash overlapped */
 .grid .card{margin:0;grid-row-end:span 150}
 .grid .empty{grid-column:1/-1;grid-row-end:span 40}
-@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));--row-gap:10px;column-gap:8px}.card .bd{padding:12px}.btn{font-size:12px;padding:10px 2px}.price{font-size:16px}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));--row-gap:8px;column-gap:8px}.card .bd{padding:12px}.btn{font-size:12px;padding:10px 2px}.price{font-size:16px}}
 @keyframes card-in{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
 .card{background:var(--card);border:2px solid var(--line);border-radius:24px;overflow:hidden;
   display:flex;flex-direction:column;min-width:0;width:100%;margin:0 0 18px;
@@ -660,7 +660,7 @@ html.gallery-ready .card.real:not(.no-gallery) .moshimo-wrap div.easyLink-box di
 /* with the gallery photo above it, the embed's own photo area is gone,
    so the name only needs a small gap under the gallery */
 html.gallery-ready .card.real:not(.no-gallery) .moshimo-wrap div.easyLink-box div.easyLink-info{margin-top:4px}
-@media(max-width:560px){.ph-gallery{margin:8px 12px 0;border-radius:14px}}
+@media(max-width:560px){.ph-gallery{margin:6px 12px 0;border-radius:14px}}
 /* photo buttons */
 .photo-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .photo-btn{display:flex;flex-direction:column;align-items:center;gap:4px;border:3px dashed var(--line-strong);
@@ -739,19 +739,27 @@ html.modal-lock,body.modal-lock{overflow:hidden;overscroll-behavior:none}
   .swatch{flex-basis:74px;padding-left:1px;padding-right:1px}
   .swatch .ball{width:36px;height:36px}
   .swatch small{font-size:12.5px}
-  .actions{flex-direction:column;gap:6px}
-  .btn{min-height:44px;font-size:13px}
-  .card .bd{padding:9px 11px 11px;gap:4px}
-  .name{font-size:13px}
-  /* Phone cards run long, so only the spacing outside the moshimo
-     embed is tightened (our photo gallery margins above, the wrapper
-     and card-footer padding/gaps here, grid gaps). The embed itself
-     and the full product name inside it are left exactly as issued. */
+  .actions{flex-direction:column;gap:5px}
+  .btn{min-height:42px;font-size:12.5px;line-height:1.25;padding:8px 4px}
+  .card .bd{padding:8px 10px 9px;gap:3px}
+  .name{font-size:13px;line-height:1.45}
+  /* Phone cards run long, so only our own UI outside the moshimo
+     embed is tightened: the price, colour/genre tags and the
+     try-on button below the embed get slightly smaller type,
+     tighter line-height and less padding. The embed's internal
+     text size and line-height are never touched, and the full
+     product name inside it stays exactly as issued. */
   .card .moshimo-wrap{padding:2px 0 0}
   /* real products sit in the same 2-column grid as everything else;
      tighter insets keep the photo, name and shop buttons readable */
   .card .moshimo-wrap div.easyLink-box{padding:6px 11px 2px}
-  .card.real .bd{padding:2px 12px 10px;gap:6px}
+  .card.real .bd{padding:1px 10px 8px;row-gap:4px;column-gap:6px}
+  .card.real .bd .tags{gap:4px;font-size:10.5px;line-height:1.3}
+  .card.real .bd .tag{gap:4px;padding:3px 8px}
+  .card.real .bd .tag i{width:9px;height:9px}
+  .card.real .bd .price{font-size:15px;line-height:1.15}
+  .card.real .bd .actions{gap:5px}
+  .card.real .bd .btn.try-real{min-height:40px;font-size:12.5px;line-height:1.25;padding:7px 4px}
   body{font-size:15px}
   .hero p{font-size:15px}
 }
