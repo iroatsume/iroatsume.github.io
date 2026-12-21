@@ -31,14 +31,30 @@ body{margin:0;background:var(--bg);color:var(--ink);
  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",system-ui,sans-serif;
  line-height:1.85;-webkit-font-smoothing:antialiased}
 a{color:var(--navy)}
-.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;
- box-shadow:0 6px 20px rgba(43,42,107,.22)}
-.topbar-inner{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;
- align-items:center;gap:12px}
-.logo{color:#fff;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:.04em}
-.logo small{display:block;font-size:10px;font-weight:600;letter-spacing:.28em;opacity:.85}
-.topbar nav{margin-left:auto;display:flex;gap:14px;font-size:13px}
-.topbar nav a{color:#fff;text-decoration:none;font-weight:700}
+.topbar{background:#2b2a6b;color:#fff;font-size:13px;position:sticky;top:0;z-index:60}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:5px;
+ background:linear-gradient(90deg,#b3232a,#e58bb1,#e9c33c,#5d8a4a,#2e9be6,#7a5fd0)}
+.topbar .inner{max-width:1180px;margin:0 auto;padding:4px 20px 6px;display:flex;
+ align-items:center;min-height:48px}
+.topbar .pr-note{display:inline-block;border:1px solid rgba(255,255,255,.75);border-radius:5px;
+ padding:1px 6px;font-size:10.5px;font-weight:800;letter-spacing:.08em}
+.topbar nav{display:flex;gap:18px;flex:none;margin-left:auto;padding-left:16px}
+.topbar nav a{color:inherit;text-decoration:none;opacity:.95;font-weight:700;padding:8px 0;white-space:nowrap}
+.masthead{border-bottom:1px solid var(--line)}
+.masthead .inner{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:28px}
+.brandmark{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none;color:var(--ink)}
+.brandmark .mark{display:grid;grid-template-columns:1fr 1fr;width:40px;height:40px;border-radius:13px;overflow:hidden}
+.brandmark .mark i{display:block}
+.brandmark .word{line-height:1.25}
+.brandmark .word b{display:block;font-size:21px;font-weight:800;letter-spacing:.03em}
+.brandmark .word span{display:block;font-size:10.5px;letter-spacing:.28em;color:var(--sub);font-weight:700}
+.mastnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mastnav a{text-decoration:none;font-size:13.5px;font-weight:700;padding:9px 15px;border-radius:99px;color:var(--ink)}
+@media(max-width:640px){.topbar{font-size:12.5px}.topbar nav{gap:13px;padding-left:10px}
+ .masthead .inner{gap:10px;padding:10px 14px}.topbar .inner{padding-left:14px;padding-right:14px}
+ .brandmark{gap:9px}.brandmark .mark{width:34px;height:34px;border-radius:11px}
+ .brandmark .word b{font-size:18px}.brandmark .word span{font-size:9.5px}
+ .mastnav{flex-wrap:nowrap;gap:5px}.mastnav a{padding:7px 11px;font-size:12.5px;white-space:nowrap}}
 .pr-badge{display:inline-block;background:#fff;color:var(--navy);border:1px solid var(--navy);
  border-radius:6px;padding:0 6px;font-size:11px;font-weight:800;line-height:1.6;vertical-align:2px}
 main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
@@ -78,9 +94,13 @@ footer{border-top:1px solid var(--line);background:#fff6ea}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-inner">
-<a class="logo" href="../">いろあつめ<small>IROATSUME</small></a>
-<nav><a href="../">トップ</a><a href="../?color=red">カラーから探す</a></nav>
+<div class="topbar"><div class="inner">
+<span class="pr-note">PR</span>
+<nav aria-label="案内"><a href="../#colors">カラーから探す</a><a href="../#consult">色の相談</a><a href="../#columns">色コラム</a></nav>
+</div></div>
+<header class="masthead"><div class="inner">
+<a class="brandmark" href="../" aria-label="いろあつめ トップへ"><span class="mark" aria-hidden="true"><i style="background:#b3232a"></i><i style="background:#e9c33c"></i><i style="background:#2e5fa3"></i><i style="background:#5d8a4a"></i></span><span class="word"><b>いろあつめ</b><span>IROATSUME</span></span></a>
+<nav class="mastnav" aria-label="カテゴリ"><a href="../#colors">家具</a><a href="../#colors">雑貨</a><a href="../#colors">服</a></nav>
 </div></header>
 
 <main>
