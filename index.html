@@ -862,7 +862,7 @@ html[data-theme-color] .btn:not(.primary),html[data-theme-color] .more-btn{borde
 
   <div class="services">
     <div><b>色をポンッと選ぶだけ</b><span>赤・青・緑など8色から一色を選べます。別の色を押すと、その色に切り替わります。</span></div>
-    <div><b>部屋・服から色を提案</b><span>「暗いリビングを明るくしたい」「かっこよく決めたい」といった希望を入力すると、合う色で家具・雑貨や服を絞り込みます。</span></div>
+    <div><b>部屋・服から色を提案</b><span>「暗いリビングを明るくしたい」「かっこよく決めたい」といった希望を入力すると、合う色を提案します。気に入った色のボタンを押すと、その色の家具・雑貨や服に絞り込みます。</span></div>
     <div><b>写真で似合うかチェック</b><span>部屋の写真に商品を重ねて、相性スコアと置き場所を確認できます。</span></div>
   </div>
 
@@ -3232,7 +3232,7 @@ msmaflink({"n":"【SALE／20%OFF】le.coeur blanc 《WEB限定アイテム》ビ
   </div>
 
   <h2 id="consult"><span class="no">STEP 02</span>部屋と服、色を相談しよう</h2>
-  <p class="lead" id="consultLead">どこに、何を、どんな雰囲気で置きたいかを入力すると、合う色を選び、家具・雑貨だけに絞り込みます。</p>
+  <p class="lead" id="consultLead">どこに、何を、どんな雰囲気で置きたいかを入力すると、合う色を提案します。気に入った色のボタンを押すと、その色の家具・雑貨だけに絞り込みます。</p>
   <div class="panel">
     <div class="consult-tabs" role="tablist" aria-label="相談するジャンル">
       <button class="consult-tab" type="button" role="tab" id="consultTabRoom" data-consult-mode="room" aria-selected="true" aria-controls="consultPanel">部屋（家具・雑貨）</button>
@@ -3241,7 +3241,7 @@ msmaflink({"n":"【SALE／20%OFF】le.coeur blanc 《WEB限定アイテム》ビ
     <div id="consultPanel" role="tabpanel" aria-labelledby="consultTabRoom">
       <div class="presets" id="presets"></div>
       <textarea id="wish" maxlength="500" aria-label="部屋の相談内容" placeholder="例：北向きで暗いリビングのソファ横に、明るくなるクッションを置きたい"></textarea>
-      <button class="big-btn" id="advise">おすすめの色で家具・雑貨を絞り込む！</button>
+      <button class="big-btn" id="advise">合う色を提案して！</button>
       <div class="result" id="advice" aria-live="polite"></div>
     </div>
   </div>
@@ -4946,10 +4946,10 @@ function showScore(){
 var CONSULT = {
   room: {
     genre: "room", genreLabel: "家具・雑貨",
-    lead: "どこに、何を、どんな雰囲気で置きたいかを入力すると、合う色を選び、家具・雑貨だけに絞り込みます。",
+    lead: "どこに、何を、どんな雰囲気で置きたいかを入力すると、合う色を提案します。気に入った色のボタンを押すと、その色の家具・雑貨だけに絞り込みます。",
     placeholder: "例：北向きで暗いリビングのソファ横に、明るくなるクッションを置きたい",
     wishLabel: "部屋の相談内容",
-    button: "おすすめの色で家具・雑貨を絞り込む！",
+    button: "合う色を提案して！",
     fallbackWhy: "どんな場所にも合わせやすいベージュ・白をベースに、緑をアクセントにした組み合わせをおすすめします。場所や雰囲気（例：寝室、明るく、高級感）を書くと、もっと絞り込めます。",
     presets: [
       "暗いリビングを明るくしたい",
@@ -4978,10 +4978,10 @@ var CONSULT = {
   },
   clothing: {
     genre: "clothing", genreLabel: "服",
-    lead: "どんな雰囲気に見せたいかを入力すると、合う色を選び、服だけに絞り込みます。",
+    lead: "どんな雰囲気に見せたいかを入力すると、合う色を提案します。気に入った色のボタンを押すと、その色の服だけに絞り込みます。",
     placeholder: "例：仕事で信頼感を出したいけど、かわいさも少し残したい",
     wishLabel: "服の相談内容",
-    button: "おすすめの色で服を絞り込む！",
+    button: "合う色を提案して！",
     fallbackWhy: "どんなコーデにも合わせやすいベージュ・白をベースに、緑をアクセントにした組み合わせをおすすめします。雰囲気（例：かわいい、清潔感、大人っぽい）を書くと、もっと絞り込めます。",
     presets: [
       "明るく元気に見せたい",
@@ -5046,17 +5046,13 @@ function setConsultMode(mode, focusTab){
   renderPresets(mode);
   var mem = consultMemory[mode];
   wishEl.value = mem.wish;
-  if (mem.colors){
-    /* this tab was advised before: restore its advice and re-apply
-       its colour + genre filter so the results follow the tab */
+  if (mem.adviceHTML){
+    /* this tab was advised before: restore its advice in place only.
+       Switching tabs never changes the colour/genre filter or the
+       page theme — that happens only when a proposed-colour button
+       is pressed. */
     adviceEl.innerHTML = mem.adviceHTML;
     adviceEl.classList.add("show");
-    state.colors = {};
-    /* single-select: restore only the one colour that was applied */
-    mem.colors.slice(-1).forEach(function(col){ state.colors[col] = true; });
-    state.genre = c.genre;
-    syncGenreChips();
-    render();
   } else {
     adviceEl.innerHTML = "";
     adviceEl.classList.remove("show");
@@ -5086,37 +5082,40 @@ function advise(){
     whys = [c.fallbackWhy];
   }
   colors = colors.slice(0,3);
-  /* the advice can propose up to three colours, but the filter is
-     single-select: apply the first (main) recommendation only; the
-     others stay visible in the advice and can be picked above */
-  state.colors = {};
-  state.colors[colors[0]] = true;
-  /* room advice shows furniture+zakka only; clothing advice shows
-     clothing only — and the genre bar shows that state */
-  state.genre = c.genre;
-  syncGenreChips();
-  render();
-  adviceEl.innerHTML = "<p><b>おすすめの色</b>は下の" + colors.length + "色です。まず<b>" + COLORS[colors[0]].label + "色</b>の" + c.genreLabel + "だけに絞り込みました（上のリストにも反映しています）。色のボタンを押すと、その一色だけに切り替わります。</p>" +
+  /* Show the proposal in place only: do not apply any colour or
+     genre, do not re-render the product list, and do not scroll
+     away. The current display stays exactly as it is until the
+     user presses one of the proposed-colour buttons below. */
+  adviceEl.innerHTML = "<p><b>おすすめの色</b>は下の" + colors.length + "色です。気に入った色のボタンを押すと、その一色の" + c.genreLabel + "だけに絞り込んで、商品一覧へ移動します。</p>" +
     '<div class="rec">' + colors.map(function(col){
-      return '<button type="button" class="r" data-advice-color="' + col + '" aria-pressed="' +
-        (col===colors[0] ? "true":"false") + '" aria-label="' + COLORS[col].label +
+      return '<button type="button" class="r" data-advice-color="' + col + '" aria-pressed="false" aria-label="' + COLORS[col].label +
         '色の商品だけに絞り込む"><i style="background:' + COLORS[col].hex + '"></i>' +
         COLORS[col].label + "（" + COLORS[col].mood + "）</button>";
     }).join("") + "</div>" +
     whys.map(function(w){ return "<p>" + esc(w) + "</p>"; }).join("");
   adviceEl.classList.add("show");
-  consultMemory[consultMode] = {wish: wishEl.value, adviceHTML: adviceEl.innerHTML, colors: [colors[0]]};
-  document.getElementById("palette").scrollIntoView({behavior:"auto", block:"center"});
+  consultMemory[consultMode] = {wish: wishEl.value, adviceHTML: adviceEl.innerHTML, colors: null};
+  /* keep the user here: only nudge the result itself into view if
+     it landed below the fold (e.g. a preset chip was tapped) */
+  adviceEl.scrollIntoView({behavior:"auto", block:"nearest"});
 }
-/* proposed-colour buttons in the advice: pressing one selects that
-   single colour only (filter + page theme follow via render()).
+/* proposed-colour buttons in the advice: this is the only moment
+   the consult area changes the product list — pressing one selects
+   that single colour (plus this tab's genre: room = furniture+zakka,
+   clothing = clothing), then moves to the product list.
    Delegated on adviceEl so the buttons keep working when a tab
    switch restores the stored advice HTML. */
 adviceEl.addEventListener("click", function(e){
   var b = e.target.closest ? e.target.closest("[data-advice-color]") : null;
   if (!b || !COLORS[b.dataset.adviceColor]) return;
   state.colors = {}; state.colors[b.dataset.adviceColor] = true;
-  if (consultMemory[consultMode].colors) consultMemory[consultMode].colors = [b.dataset.adviceColor];
+  state.genre = CONSULT[consultMode].genre;
+  syncGenreChips();
+  adviceEl.querySelectorAll("[data-advice-color]").forEach(function(btn){
+    btn.setAttribute("aria-pressed", btn === b ? "true" : "false");
+  });
+  consultMemory[consultMode].colors = [b.dataset.adviceColor];
+  consultMemory[consultMode].adviceHTML = adviceEl.innerHTML;
   render();
   document.getElementById("palette").scrollIntoView({behavior:"auto", block:"center"});
 });
