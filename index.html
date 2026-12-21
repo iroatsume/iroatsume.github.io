@@ -40,6 +40,10 @@
   --accent:#ff4d6d; --accent2:#ff8a3d; --chip:#fff1de; --gold:#f5a623;
   --pop-shadow:0 10px 28px rgba(255,110,80,.16),0 3px 10px rgba(43,42,107,.08);
   --rainbow:linear-gradient(90deg,#ff4d6d,#ff8a3d,#ffc93c,#43c465,#2e9be6,#7b5cff,#ff6fb5);
+  /* soft colour washes behind the page; a chosen colour filter
+     re-tints these (and --bg / --line / friends) via the
+     html[data-theme-color] rules at the end of this stylesheet */
+  --glow1:rgba(255,201,60,.22); --glow2:rgba(255,111,181,.18); --glow3:rgba(46,155,230,.10);
 }
 @media (prefers-color-scheme: dark){
   :root{--bg:#17142b;--surface:#211d3d;--card:#221e40;--ink:#f4f1ff;--sub:#b9b4d6;
@@ -53,11 +57,11 @@ html{scroll-behavior:auto}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
 }
-body{margin:0;background:
-  radial-gradient(560px 300px at 8% -60px,rgba(255,201,60,.22),transparent 65%),
-  radial-gradient(620px 340px at 96% 120px,rgba(255,111,181,.18),transparent 65%),
-  radial-gradient(700px 420px at 50% 46%,rgba(46,155,230,.10),transparent 65%),
-  var(--bg);
+body{margin:0;background-image:
+  radial-gradient(560px 300px at 8% -60px,var(--glow1),transparent 65%),
+  radial-gradient(620px 340px at 96% 120px,var(--glow2),transparent 65%),
+  radial-gradient(700px 420px at 50% 46%,var(--glow3),transparent 65%);
+  background-color:var(--bg);transition:background-color .45s ease;
   color:var(--ink);
   font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;
@@ -220,7 +224,7 @@ h1,h2,.brandmark .word b,.score .num{font-family:"M PLUS Rounded 1c","Noto Sans 
 /* sections */
 /* anchor targets land below the always-visible header */
 h2[id],.column-reader{scroll-margin-top:calc(var(--header-h) + 14px)}
-h2{font-size:clamp(23px,3.4vw,30px);font-weight:800;letter-spacing:.02em;
+h2{font-size:clamp(23px,3.4vw,30px);font-weight:800;letter-spacing:.02em;position:relative;
   margin:56px 0 6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 h2 .no{font-family:"Noto Sans JP",sans-serif;font-size:11.5px;font-weight:900;letter-spacing:.18em;color:#fff;
   background:var(--rainbow);background-size:200% 100%;padding:6px 14px;border-radius:99px;
@@ -426,6 +430,12 @@ textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba
 .rec .r:nth-child(2){animation-delay:.1s}.rec .r:nth-child(3){animation-delay:.2s}
 .rec .r i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.16);
   box-shadow:inset -4px -5px 9px rgba(0,0,0,.16),inset 4px 5px 8px rgba(255,255,255,.5)}
+button.r{font:inherit;color:var(--ink);cursor:pointer;transition:border-color .18s,box-shadow .18s,background .18s}
+button.r:hover{border-color:var(--line-strong);box-shadow:var(--pop-shadow)}
+button.r[aria-pressed="true"]{border-color:var(--theme-line,var(--ink));background:var(--card);
+  box-shadow:0 6px 16px rgba(43,42,107,.16)}
+button.r[aria-pressed="true"]::after{content:"✓";font-weight:900;color:var(--theme-line,var(--ink))}
+button.r:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .result p{line-height:1.85;margin:6px 0;font-size:14.5px}
 
 /* photo check */
@@ -726,6 +736,55 @@ html.modal-lock,body.modal-lock{overflow:hidden;overscroll-behavior:none}
   body{font-size:15px}
   .hero p{font-size:15px}
 }
+
+/* ---- colour theme: picking a colour in the filter re-tints the page
+   background (a pale wash of that colour) and the accent lines
+   (heading underline, card frames, header/footer rules) to match.
+   render() sets data-theme-color on <html> to the most recently
+   chosen colour and removes it when no colour is selected, which
+   restores the default look above. Backgrounds stay pale (light
+   scheme) or deep (dark scheme) so text contrast never drops;
+   black / white / beige use grey and tan lines that stay visible
+   on their near-neutral washes. --theme-line is the strong line,
+   --theme-soft the gentler frame colour, --theme-on-line the text
+   colour that reads on top of --theme-line. */
+html[data-theme-color="red"]{--bg:#fff6f3;--surface:#ffece5;--chip:#ffe3d9;--line:#f0c2b2;--line-strong:#dd9780;--theme-line:#c73e2e;--theme-soft:#e58a76;--theme-on-line:#fff;--glow1:rgba(255,122,90,.20);--glow2:rgba(199,62,46,.14);--glow3:rgba(255,170,140,.12)}
+html[data-theme-color="blue"]{--bg:#f3f8fd;--surface:#e5effa;--chip:#dbebfa;--line:#b9d2ec;--line-strong:#8ab0d8;--theme-line:#2e5fa3;--theme-soft:#7aa5cf;--theme-on-line:#fff;--glow1:rgba(84,150,220,.20);--glow2:rgba(46,95,163,.13);--glow3:rgba(140,190,240,.14)}
+html[data-theme-color="green"]{--bg:#f5faf1;--surface:#e8f3df;--chip:#dfedd2;--line:#bed9ac;--line-strong:#92ba7c;--theme-line:#4c7a3c;--theme-soft:#8ab876;--theme-on-line:#fff;--glow1:rgba(120,190,90,.20);--glow2:rgba(93,138,74,.14);--glow3:rgba(170,220,140,.14)}
+html[data-theme-color="yellow"]{--bg:#fff9e7;--surface:#fff1c9;--chip:#ffebb5;--line:#eed488;--line-strong:#d9b44a;--theme-line:#a97a00;--theme-soft:#e3c04f;--theme-on-line:#fff;--glow1:rgba(255,201,60,.26);--glow2:rgba(233,195,60,.18);--glow3:rgba(255,225,140,.16)}
+html[data-theme-color="pink"]{--bg:#fff5f9;--surface:#ffe7f0;--chip:#ffdce9;--line:#f3bfd5;--line-strong:#e496b8;--theme-line:#c94f83;--theme-soft:#eda9c6;--theme-on-line:#fff;--glow1:rgba(255,140,180,.22);--glow2:rgba(229,139,177,.16);--glow3:rgba(255,190,215,.15)}
+html[data-theme-color="black"]{--bg:#f4f4f6;--surface:#e9e9ed;--chip:#e1e1e7;--line:#c7c7d0;--line-strong:#a0a0ac;--theme-line:#2b2724;--theme-soft:#6d6d76;--theme-on-line:#fff;--glow1:rgba(90,90,105,.16);--glow2:rgba(43,39,36,.10);--glow3:rgba(150,150,165,.12)}
+html[data-theme-color="white"]{--bg:#ffffff;--surface:#f2f5f7;--chip:#e9eff3;--line:#cfdae1;--line-strong:#a9bcc7;--theme-line:#5f6d78;--theme-soft:#aebbc4;--theme-on-line:#fff;--glow1:rgba(170,195,215,.20);--glow2:rgba(190,205,220,.16);--glow3:rgba(210,225,238,.18)}
+html[data-theme-color="beige"]{--bg:#faf5ec;--surface:#f3e8d4;--chip:#eedfc4;--line:#dec59d;--line-strong:#c4a26e;--theme-line:#96703f;--theme-soft:#cbb086;--theme-on-line:#fff;--glow1:rgba(216,195,165,.28);--glow2:rgba(190,155,105,.16);--glow3:rgba(235,215,180,.18)}
+@media (prefers-color-scheme: dark){
+  html[data-theme-color="red"]{--bg:#22141b;--surface:#2e1a22;--card:#2e2029;--chip:#39212b;--line:#5a303d;--line-strong:#7f4454;--theme-line:#ff8a76;--theme-soft:#b45a4e;--theme-on-line:#4d1408;--glow1:rgba(255,110,85,.14);--glow2:rgba(199,62,46,.10);--glow3:rgba(255,150,120,.08)}
+  html[data-theme-color="blue"]{--bg:#121a2e;--surface:#1a2440;--card:#1e2745;--chip:#212e4f;--line:#33477a;--line-strong:#4c66a3;--theme-line:#7fb2e8;--theme-soft:#4a74ad;--theme-on-line:#0e2a4d;--glow1:rgba(84,150,220,.15);--glow2:rgba(46,95,163,.11);--glow3:rgba(120,175,235,.09)}
+  html[data-theme-color="green"]{--bg:#131f18;--surface:#1b2c21;--card:#1f2f26;--chip:#23392a;--line:#34523d;--line-strong:#4d7457;--theme-line:#93c97e;--theme-soft:#5d8a4a;--theme-on-line:#17300f;--glow1:rgba(110,180,85,.14);--glow2:rgba(93,138,74,.10);--glow3:rgba(150,210,125,.08)}
+  html[data-theme-color="yellow"]{--bg:#211c0f;--surface:#2d2716;--card:#2f2a1c;--chip:#39311d;--line:#5b4f26;--line-strong:#817038;--theme-line:#f0cd55;--theme-soft:#b3922e;--theme-on-line:#3a2f00;--glow1:rgba(240,205,85,.14);--glow2:rgba(200,165,50,.10);--glow3:rgba(255,230,150,.08)}
+  html[data-theme-color="pink"]{--bg:#24141f;--surface:#321c2b;--card:#35222f;--chip:#3e2335;--line:#62344e;--line-strong:#864f6c;--theme-line:#f2a7c6;--theme-soft:#c06a92;--theme-on-line:#4a1230;--glow1:rgba(245,150,190,.14);--glow2:rgba(201,79,131,.10);--glow3:rgba(255,190,215,.08)}
+  html[data-theme-color="black"]{--bg:#0f0f12;--surface:#19191e;--card:#1d1d23;--chip:#222228;--line:#33333c;--line-strong:#4b4b56;--theme-line:#d8d8de;--theme-soft:#7a7a85;--theme-on-line:#17171c;--glow1:rgba(160,160,175,.10);--glow2:rgba(120,120,135,.08);--glow3:rgba(190,190,205,.07)}
+  html[data-theme-color="white"]{--bg:#181a1e;--surface:#212429;--card:#24282e;--chip:#292d33;--line:#3c424a;--line-strong:#57616b;--theme-line:#d5dde3;--theme-soft:#8b97a1;--theme-on-line:#22262b;--glow1:rgba(190,210,225,.11);--glow2:rgba(160,180,200,.09);--glow3:rgba(215,230,242,.07)}
+  html[data-theme-color="beige"]{--bg:#201a12;--surface:#2b2317;--card:#2f281c;--chip:#362c1d;--line:#56452b;--line-strong:#79613e;--theme-line:#d9bd93;--theme-soft:#a98a5f;--theme-on-line:#3d2c12;--glow1:rgba(216,195,165,.13);--glow2:rgba(170,135,90,.10);--glow3:rgba(235,215,180,.08)}
+}
+/* lines that follow the chosen colour (everything else already
+   follows through --line / --line-strong / --surface / --chip) */
+html[data-theme-color] .topbar::after{background:var(--theme-line)}
+html[data-theme-color] h2::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:4px;
+  border-radius:99px;background:linear-gradient(90deg,var(--theme-line),var(--theme-soft))}
+html[data-theme-color] h2 .no{background:var(--theme-line);color:var(--theme-on-line)}
+html[data-theme-color] .card,html[data-theme-color] .card.real{border-color:var(--theme-soft)}
+html[data-theme-color] .card.real{box-shadow:0 8px 24px rgba(43,42,107,.10)}
+html[data-theme-color] .card:hover,html[data-theme-color] .column-card:hover{border-color:var(--theme-line)}
+html[data-theme-color] .services div{border-top-color:var(--theme-soft)}
+html[data-theme-color] .swatch[aria-pressed="true"]{border-color:var(--theme-line)}
+html[data-theme-color] .swatch[aria-pressed="true"] .ball{outline-color:var(--theme-line)}
+html[data-theme-color] .swatch[aria-pressed="true"]::after{background:var(--theme-line);color:var(--theme-on-line)}
+html[data-theme-color] .btn:not(.primary),html[data-theme-color] .more-btn{border-color:var(--theme-line)}
+html[data-theme-color] .notice,html[data-theme-color] .hero .cta button.ghost{border-color:var(--theme-soft)}
+html[data-theme-color] .hero h1 .hl::after{background:var(--theme-soft);opacity:.55}
+html[data-theme-color] .mastnav a:hover{border-color:var(--theme-line);color:var(--theme-line)}
+html[data-theme-color] .column-reader h4::before{background:var(--theme-line)}
+html[data-theme-color] .site-footer{border-image:none;border-top-color:var(--theme-line)}
 </style>
 </head>
 <body>
@@ -778,13 +837,13 @@ html.modal-lock,body.modal-lock{overflow:hidden;overscroll-behavior:none}
   <div class="ticker" aria-hidden="true"><div class="track"><span><i style="background:#ff4d6d"></i>赤で元気に</span><span><i style="background:#2e9be6"></i>青で爽やかに</span><span><i style="background:#43c465"></i>緑で癒やされて</span><span><i style="background:#ffc93c"></i>黄で明るく</span><span><i style="background:#ff6fb5"></i>ピンクで華やかに</span><span><i style="background:#555"></i>黒で引き締めて</span><span><i style="background:#ffffff"></i>白ですっきり</span><span><i style="background:#d8c3a5"></i>ベージュでほっと</span><span><i style="background:#ff4d6d"></i>赤で元気に</span><span><i style="background:#2e9be6"></i>青で爽やかに</span><span><i style="background:#43c465"></i>緑で癒やされて</span><span><i style="background:#ffc93c"></i>黄で明るく</span><span><i style="background:#ff6fb5"></i>ピンクで華やかに</span><span><i style="background:#555"></i>黒で引き締めて</span><span><i style="background:#ffffff"></i>白ですっきり</span><span><i style="background:#d8c3a5"></i>ベージュでほっと</span></div></div>
 
   <div class="services">
-    <div><b>色をポンッと選ぶだけ</b><span>赤・青・緑など8色から選べます。複数の色を選んで、組み合わせで絞り込むこともできます。</span></div>
+    <div><b>色をポンッと選ぶだけ</b><span>赤・青・緑など8色から一色を選べます。別の色を押すと、その色に切り替わります。</span></div>
     <div><b>部屋・服から色を提案</b><span>「暗いリビングを明るくしたい」「かっこよく決めたい」といった希望を入力すると、合う色で家具・雑貨や服を絞り込みます。</span></div>
     <div><b>写真で似合うかチェック</b><span>部屋の写真に商品を重ねて、相性スコアと置き場所を確認できます。</span></div>
   </div>
 
   <h2 id="colors"><span class="no">STEP 01</span>カラーから探す</h2>
-  <p class="lead">色を選ぶと、その色の商品が表示されます。複数の色を選ぶこともできます。もう一度選ぶと解除されます。迷った場合は、ラッキーカラーで決める方法もあります。</p>
+  <p class="lead">色を選ぶと、その色の商品だけが表示されます。もう一度選ぶか「すべて」を押すと、全色に戻ります。迷った場合は、ラッキーカラーで決める方法もあります。</p>
   <div class="lucky-row"><button class="lucky-btn" type="button" id="luckyBtn">ラッキーカラーを引く</button><span class="lucky-msg" id="luckyMsg" aria-live="polite"></span></div>
   <div class="palette-wrap can-scroll-right" id="paletteWrap">
     <div class="palette" id="palette" role="group" aria-label="色フィルター"></div>
@@ -3730,7 +3789,10 @@ Object.keys(COLORS).forEach(function(key){
   b.setAttribute("aria-label", c.label + "色で絞り込む");
   b.innerHTML = '<span class="ball" style="background:' + c.hex + '"></span><small>' + c.label + '</small>';
   b.onclick = function(){
-    if (state.colors[key]) delete state.colors[key]; else state.colors[key] = true;
+    /* single-select: picking another colour replaces the current
+       one; picking the selected colour again clears back to all */
+    if (state.colors[key]) state.colors = {};
+    else { state.colors = {}; state.colors[key] = true; }
     render();
   };
   palette.appendChild(b);
@@ -3854,7 +3916,18 @@ function render(keepVisible){
   document.querySelectorAll(".swatch[data-color]").forEach(function(b){
     b.setAttribute("aria-pressed", state.colors[b.dataset.color] ? "true":"false");
   });
+  document.querySelectorAll("[data-advice-color]").forEach(function(b){
+    b.setAttribute("aria-pressed", state.colors[b.dataset.adviceColor] ? "true":"false");
+  });
   allBtn.setAttribute("aria-pressed", keys.length===0 ? "true":"false");
+  /* page theme follows the one selected colour (the filter is
+     single-select, so state.colors holds at most one key). No colour
+     chosen removes the attribute, restoring the default
+     background/lines. Every path that changes the filter (swatches,
+     すべて, ?color=, lucky colour, advice, column CTA) goes
+     through render(). */
+  if (keys.length) document.documentElement.setAttribute("data-theme-color", keys[keys.length - 1]);
+  else document.documentElement.removeAttribute("data-theme-color");
   var entries = filteredEntries();
   var total = entries.length;
   var displayable = Math.min(total, MAX_VISIBLE);
@@ -4955,7 +5028,8 @@ function setConsultMode(mode, focusTab){
     adviceEl.innerHTML = mem.adviceHTML;
     adviceEl.classList.add("show");
     state.colors = {};
-    mem.colors.forEach(function(col){ state.colors[col] = true; });
+    /* single-select: restore only the one colour that was applied */
+    mem.colors.slice(-1).forEach(function(col){ state.colors[col] = true; });
     state.genre = c.genre;
     syncGenreChips();
     render();
@@ -4988,22 +5062,40 @@ function advise(){
     whys = [c.fallbackWhy];
   }
   colors = colors.slice(0,3);
+  /* the advice can propose up to three colours, but the filter is
+     single-select: apply the first (main) recommendation only; the
+     others stay visible in the advice and can be picked above */
   state.colors = {};
-  colors.forEach(function(col){ state.colors[col] = true; });
+  state.colors[colors[0]] = true;
   /* room advice shows furniture+zakka only; clothing advice shows
      clothing only — and the genre bar shows that state */
   state.genre = c.genre;
   syncGenreChips();
   render();
-  adviceEl.innerHTML = "<p><b>おすすめの色</b>で" + c.genreLabel + "だけに絞り込みました（上のリストにも反映しています）。</p>" +
+  adviceEl.innerHTML = "<p><b>おすすめの色</b>は下の" + colors.length + "色です。まず<b>" + COLORS[colors[0]].label + "色</b>の" + c.genreLabel + "だけに絞り込みました（上のリストにも反映しています）。色のボタンを押すと、その一色だけに切り替わります。</p>" +
     '<div class="rec">' + colors.map(function(col){
-      return '<span class="r"><i style="background:' + COLORS[col].hex + '"></i>' + COLORS[col].label + "（" + COLORS[col].mood + "）</span>";
+      return '<button type="button" class="r" data-advice-color="' + col + '" aria-pressed="' +
+        (col===colors[0] ? "true":"false") + '" aria-label="' + COLORS[col].label +
+        '色の商品だけに絞り込む"><i style="background:' + COLORS[col].hex + '"></i>' +
+        COLORS[col].label + "（" + COLORS[col].mood + "）</button>";
     }).join("") + "</div>" +
     whys.map(function(w){ return "<p>" + esc(w) + "</p>"; }).join("");
   adviceEl.classList.add("show");
-  consultMemory[consultMode] = {wish: wishEl.value, adviceHTML: adviceEl.innerHTML, colors: colors.slice()};
+  consultMemory[consultMode] = {wish: wishEl.value, adviceHTML: adviceEl.innerHTML, colors: [colors[0]]};
   document.getElementById("palette").scrollIntoView({behavior:"auto", block:"center"});
 }
+/* proposed-colour buttons in the advice: pressing one selects that
+   single colour only (filter + page theme follow via render()).
+   Delegated on adviceEl so the buttons keep working when a tab
+   switch restores the stored advice HTML. */
+adviceEl.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("[data-advice-color]") : null;
+  if (!b || !COLORS[b.dataset.adviceColor]) return;
+  state.colors = {}; state.colors[b.dataset.adviceColor] = true;
+  if (consultMemory[consultMode].colors) consultMemory[consultMode].colors = [b.dataset.adviceColor];
+  render();
+  document.getElementById("palette").scrollIntoView({behavior:"auto", block:"center"});
+});
 document.getElementById("advise").onclick = advise;
 renderPresets(consultMode);
 
@@ -5012,7 +5104,7 @@ renderPresets(consultMode);
 try {
   var initialColor = new URLSearchParams(window.location.search).get("color");
   if (initialColor && Object.prototype.hasOwnProperty.call(COLORS, initialColor)){
-    state.colors[initialColor] = true;
+    state.colors = {}; state.colors[initialColor] = true;
   }
 } catch(e){}
 selectProduct(REAL_PRODUCTS[0], false);
