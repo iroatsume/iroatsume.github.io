@@ -5054,6 +5054,39 @@ document.querySelectorAll("[data-try-real]").forEach(function(b){
   b.addEventListener("click", function(){ selectProduct(REAL_PRODUCTS[Number(b.dataset.tryReal)], true, b); });
 });
 
+/* Per-product click measurement (GA4): when a shopping link inside a real
+   product card — the Rakuten / Yahoo buttons rendered by the Moshimo
+   embed — is clicked, send a product_click event keyed by that card's
+   REAL_PRODUCTS entry. This only observes clicks from the outside; the
+   Moshimo embed code itself is not modified. If gtag has not loaded,
+   do nothing, and never let measurement break the page. */
+document.addEventListener("click", function(e){
+  try {
+    if (typeof gtag !== "function") return;
+    var t = e.target;
+    var a = (t && t.closest) ? t.closest("a") : null;
+    if (!a) return;
+    var card = a.closest ? a.closest(".card.real[data-real]") : null;
+    if (!card) return;
+    var href = a.href || "";
+    var label = a.textContent || "";
+    var shop = "";
+    if (href.indexOf("rakuten") !== -1 || label.indexOf("楽天市場") !== -1) shop = "rakuten";
+    else if (href.indexOf("yahoo") !== -1 || label.indexOf("Yahoo") !== -1) shop = "yahoo";
+    else return;
+    var p = REAL_PRODUCTS[Number(card.dataset.real)];
+    if (!p) return;
+    gtag("event", "product_click", {
+      eid: p.eid,
+      product_name: p.name,
+      color: p.color,
+      genre: p.genre,
+      shop: shop,
+      transport_type: "beacon"
+    });
+  } catch (err) { /* measurement must never break other behaviour */ }
+}, true);
+
 var roomPalette = null, roomObjectUrl = null;
 function handlePhotoFile(file){
   if (!file) return;
