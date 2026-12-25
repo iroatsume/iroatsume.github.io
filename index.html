@@ -645,6 +645,7 @@ a.column-row:hover .row-title{color:var(--accent)}
 .card.real.direct .bd .name{display:-webkit-box}
 .card.real.direct .bd .price{margin:0;padding:0}
 .price .shop-label{font-size:11px;font-weight:800;color:var(--sub);margin-right:6px}
+.card.real.direct.has-gallery .ph{display:none}
 .btn.rakuten-btn{background:var(--accent);border-color:var(--accent);color:#fff}
 @media(max-width:560px){.card.real.direct .ph{margin:6px 12px 0}}
 
@@ -5016,8 +5017,22 @@ document.querySelectorAll("[data-genre-link]").forEach(function(a){
      page) are picked up by the sweep below. When a filter change
      resets a card's embed, the main script removes its gallery and
      clears the built flag, so a re-shown card rebuilds cleanly. */
+  var DIRECT_ALT = {"ZhVQ9": [2, 3], "4vh7e": [2, 3], "lntFu": [2, 3], "45rqf": [2, 3], "AtmfP": [2, 3], "KrCwN": [2, 3], "JUWPF": [2, 3], "RVSmP": [3], "kWtzD": [2, 3], "cjUgf": [2, 3], "VeaRX": [2, 3], "XA59L": [2, 3], "fxAiu": [2, 3], "7860p": [2, 3], "b9l7C": [2, 3], "TRBZ4": [2, 3], "T2cJL": [2, 3], "Byxsv": [2, 3], "fhGiA": [2, 3], "iRXcc": [2, 3], "KTlYI": [2, 3], "5Wf2p": [2, 3], "Xm9fo": [2, 3], "cNAIP": [2, 3], "u0Ksg": [3], "Je06U": [2, 3], "WTysX": [2, 3], "sRZtr": [2, 3], "SPfHG": [2, 3], "8oJ83": [2, 3], "T68S1": [2, 3], "CpBYA": [2, 3], "HTeEe": [3], "TXxz9": [2, 3], "AJLQx": [3], "6X5JD": [3], "PqbRQ": [2, 3], "JEsBr": [2], "qXxmk": [2, 3], "83e3o": [2, 3], "qzOCv": [2, 3], "2GTpm": [2, 3], "CGHCj": [2, 3], "LFFmX": [2, 3], "SHd0F": [2, 3], "mHx0d": [2, 3], "egQUm": [2, 3], "nNVxA": [2, 3], "r0tkR": [2, 3], "2NAXr": [2, 3], "8FIhg": [2, 3], "c364C": [2, 3], "tNnCH": [2, 3], "AzAXM": [2, 3], "ARWKs": [2, 3], "XE0MY": [3], "fQtAX": [2, 3], "3ieTX": [2, 3], "mEbaQ": [2, 3], "CWXe5": [2, 3], "Himts": [2, 3], "u74Ug": [3], "AiXHh": [2, 3], "xIjkk": [2, 3], "pYeq2": [2, 3], "Aldel": [2, 3], "WIURT": [2, 3], "Q8oGQ": [2, 3], "2UZtl": [2, 3], "kQ2mN": [2, 3], "FBqOv": [2, 3], "qVyDz": [2, 3], "pJAuf": [2, 3], "vfRCY": [2, 3], "CX3tb": [2, 3], "fKQKt": [2, 3], "YVckn": [2, 3], "50X1O": [2], "8i9ar": [2], "A9hHT": [2], "IGj8w": [2], "O3fnp": [2, 3], "XeA0z": [2, 3], "enDq0": [2], "gM7G9": [2], "iUVOO": [2], "nqHBN": [2], "nuC2T": [2], "oR0Eq": [2], "pd6fG": [2], "rhIIQ": [2], "weOlv": [2, 3], "RQFV2": [2, 3], "ndtBE": [2], "0N66q": [2, 3], "uwmgn": [3], "4H4p9": [2, 3], "3UggT": [2, 3], "N8mYx": [2, 3], "KZc2t": [2, 3], "VFydZ": [2, 3], "qKeHk": [2, 3], "fxO0D": [2, 3], "Ge9eQ": [2, 3], "t6AL0": [2, 3], "uE94E": [2, 3], "2P1vP": [2], "PUg8E": [2, 3]};
   function buildFor(card){
     if (card.dataset.galleryBuilt) return;
+    if (card.classList.contains("direct")) {
+      var prod = (typeof REAL_PRODUCTS !== "undefined") ? REAL_PRODUCTS[Number(card.dataset.real)] : null;
+      var ph = card.querySelector(".ph");
+      var have = prod ? DIRECT_ALT[prod.eid] : null;
+      if (!prod || !ph || !have) { card.classList.add("no-gallery"); return; }
+      var durls = [prod.img].concat(have.map(function(n){ return "assets/products/" + prod.eid + "-" + n + ".jpg"; }));
+      card.dataset.galleryBuilt = "1";
+      var dIndex = Array.prototype.indexOf.call(document.querySelectorAll(".card.real"), card);
+      card.insertBefore(buildGallery(card, durls, dIndex), ph);
+      card.classList.add("has-gallery");
+      document.documentElement.classList.add("gallery-ready");
+      return;
+    }
     var urls = photoUrls(card);
     var wrap = card.querySelector(".moshimo-wrap");
     if (!urls.length || !wrap) { card.classList.add("no-gallery"); return; }
@@ -5030,6 +5045,7 @@ document.querySelectorAll("[data-genre-link]").forEach(function(a){
   window.__iroBuildGallery = buildFor;
   document.querySelectorAll(".card.real").forEach(function(card){
     if (card.dataset.embedOn) buildFor(card);
+    if (card.classList.contains("direct")) buildFor(card);
   });
 })();
 </script>
