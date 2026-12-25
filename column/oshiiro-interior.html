@@ -43,6 +43,12 @@ a{color:var(--navy)}
  padding:1px 6px;font-size:10.5px;font-weight:800;letter-spacing:.08em}
 .topbar nav{display:flex;gap:18px;flex:none;margin-left:auto;padding-left:16px}
 .topbar nav a{color:inherit;text-decoration:none;opacity:.95;font-weight:700;padding:8px 0;white-space:nowrap}
+.mini-brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;flex:none;max-width:0;margin-left:0;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(7px);transition:max-width .38s cubic-bezier(.22,1.2,.36,1),margin-left .38s cubic-bezier(.22,1.2,.36,1),opacity .25s ease,transform .38s cubic-bezier(.22,1.2,.36,1),visibility 0s linear .38s}
+.topbar.show-mini-logo .mini-brand{max-width:150px;margin-left:14px;opacity:1;visibility:visible;transform:none;transition:max-width .38s cubic-bezier(.22,1.2,.36,1),margin-left .38s cubic-bezier(.22,1.2,.36,1),opacity .25s ease .06s,transform .38s cubic-bezier(.22,1.2,.36,1),visibility 0s}
+.mini-brand .mark{display:grid;grid-template-columns:1fr 1fr;width:24px;height:24px;border-radius:7px;overflow:hidden;flex:none}
+.mini-brand .mark i{display:block}
+.mini-brand b{font-size:16px;font-weight:800;letter-spacing:.03em;white-space:nowrap}
+@media (max-width:640px){.mini-brand{gap:6px}.topbar.show-mini-logo .mini-brand{margin-left:9px}.mini-brand .mark{width:20px;height:20px;border-radius:6px}.mini-brand b{font-size:13.5px}}
 .masthead{border-bottom:1px solid var(--line)}
 .masthead .inner{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:28px}
 .brandmark{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none;color:var(--ink)}
@@ -111,7 +117,8 @@ ul.tips li{margin-bottom:8px}
 <body>
 <div class="topbar"><div class="inner">
 <span class="pr-note">PR</span>
-<nav aria-label="案内"><a href="../#colors">カラーから探す</a><a href="../#consult">色の相談</a><a href="../#columns">色コラム</a></nav>
+<a class="mini-brand" href="../" aria-label="いろあつめ トップへ" aria-hidden="true" tabindex="-1"><span class="mark" aria-hidden="true"><i style="background:#b3232a"></i><i style="background:#e9c33c"></i><i style="background:#2e5fa3"></i><i style="background:#5d8a4a"></i></span><b>いろあつめ</b></a>
+<nav aria-label="案内"><a href="../#colors">カラーから探す</a><a href="../#consult">色の相談</a><a href="../#columnPages">色コラム</a></nav>
 </div></div>
 <header class="masthead"><div class="inner">
 <a class="brandmark" href="../" aria-label="いろあつめ トップへ"><span class="mark" aria-hidden="true"><i style="background:#b3232a"></i><i style="background:#e9c33c"></i><i style="background:#2e5fa3"></i><i style="background:#5d8a4a"></i></span><span class="word"><b>いろあつめ</b><span>IROATSUME</span></span></a>
@@ -174,5 +181,23 @@ Amazonのアソシエイトとして、いろあつめは適格販売により�
 当サイトでは、アクセス状況の把握のためにGoogleアナリティクスを利用しています。データはCookieを使って匿名で収集されます。</p>
 <p><a href="../">いろあつめ トップへ戻る</a></p>
 </div></footer>
+<script>
+(function(){
+  var bar=document.querySelector(".topbar");
+  var brand=document.querySelector(".masthead .brandmark");
+  var mini=document.querySelector(".mini-brand");
+  if(!bar||!brand||!mini)return;
+  function sync(){
+    var show=brand.getBoundingClientRect().bottom<=bar.offsetHeight+5;
+    if(bar.classList.contains("show-mini-logo")===show)return;
+    bar.classList.toggle("show-mini-logo",show);
+    mini.setAttribute("aria-hidden",show?"false":"true");
+    mini.tabIndex=show?0:-1;
+  }
+  window.addEventListener("scroll",sync,{passive:true});
+  window.addEventListener("resize",sync);
+  sync();
+})();
+</script>
 </body>
 </html>
