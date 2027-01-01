@@ -139,6 +139,18 @@ ul.tips li{margin-bottom:8px}
 .p-card .p-btn.yahoo{background:#e65100}
 .p-card .p-btn.amazon{background:#6001d2}
 @media(max-width:480px){.p-card img{width:96px;height:96px}.p-card .p-btn{padding:8px 14px}}
+
+.mid-cta{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;
+ border:2px solid var(--navy);color:var(--navy);text-decoration:none;font-weight:800;
+ border-radius:999px;padding:13px 18px;margin:20px 0 8px;font-size:15.5px}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;
+ background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+ box-shadow:0 -4px 16px rgba(43,42,107,.10);
+ padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.sticky-bar a{display:flex;align-items:center;justify-content:center;gap:8px;
+ background:var(--navy);color:#fff;text-decoration:none;font-weight:800;
+ font-size:14.5px;border-radius:999px;padding:11px 16px}
+@media(max-width:768px){.sticky-bar{display:block}body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -165,6 +177,7 @@ ul.tips li{margin-bottom:8px}
 <p>色がそろっていると、部屋全体に統一感が出ます。同じ予算でも、色がそろった部屋の方がすっきりして見えます。あとから買い足すときも、決めた色に合わせればよいため、長く使いやすい部屋になります。</p>
 <p>決める色は、部屋の主役になる色を1色です。大物は白やベージュにして、寝具や小物で好きな色を入れる方法もあります。まずは下の色別おすすめから、自分の部屋にしたい色を選んでみてください。</p>
 
+<a class="mid-cta" href="../color/beige.html"><span class="ball sm" style="background:#d8c3a5"></span>新生活をベージュで揃えるなら → ベージュの家具・雑貨を見る</a>
 <h2>色別おすすめ、好きな色から選ぼう</h2>
 <p>色ごとに、部屋の印象は変わります。気になる色のボタンを押すと、いろあつめのトップでその色の商品だけを表示します。</p>
 <div class="color-grid">
@@ -255,5 +268,6 @@ Amazonのアソシエイトとして、いろあつめは適格販売により�
   sync();
 })();
 </script>
+<div class="sticky-bar"><a href="../color/beige.html"><span class="ball sm" style="background:#d8c3a5"></span>ベージュの家具・雑貨を見る</a></div>
 </body>
 </html>

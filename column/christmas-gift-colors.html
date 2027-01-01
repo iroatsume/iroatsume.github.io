@@ -115,6 +115,18 @@ footer{border-top:1px solid var(--line);background:#fff6ea}
 .p-card .p-btn.yahoo{background:#e65100}
 .p-card .p-btn.amazon{background:#6001d2}
 @media(max-width:480px){.p-card img{width:96px;height:96px}.p-card .p-btn{padding:8px 14px}}
+
+.mid-cta{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;
+ border:2px solid var(--navy);color:var(--navy);text-decoration:none;font-weight:800;
+ border-radius:999px;padding:13px 18px;margin:20px 0 8px;font-size:15.5px}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;
+ background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+ box-shadow:0 -4px 16px rgba(43,42,107,.10);
+ padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.sticky-bar a{display:flex;align-items:center;justify-content:center;gap:8px;
+ background:var(--navy);color:#fff;text-decoration:none;font-weight:800;
+ font-size:14.5px;border-radius:999px;padding:11px 16px}
+@media(max-width:768px){.sticky-bar{display:block}body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -137,6 +149,7 @@ footer{border-top:1px solid var(--line);background:#fff6ea}
 <p>クリスマスのプレゼントで迷ったら、相手の好きな色から選ぶ方法があります。色が決まると、マグカップ、ブランケット、マフラーなど、贈りやすい商品の中から候補を絞りやすくなります。ここでは、クリスマスらしい赤・緑・白の3色で、印象と選び方を紹介します。</p>
 <h2>赤は、華やかで元気な印象です</h2>
 <p>赤はクリスマスの主役になる色で、贈り物にすると華やかな印象になります。たとえば赤いマグカップは、食卓で目を引きやすく、毎日の飲み物の時間が少し特別になります。いろあつめでは、イッタラ ティーマのレッドのマグカップ（¥2,190）や、ル・クルーゼのチェリーレッドのマグカップ（¥3,055）など、赤い雑貨を色から探せます。相手が明るい色を好む場合や、部屋に差し色を入れたい場合に向いています。</p>
+<a class="mid-cta" href="../color/red.html"><span class="ball sm" style="background:#c73e2e"></span>赤のギフトを探すなら → 赤の家具・雑貨を見る</a>
 <h2>緑は、落ち着いてほっとする印象です</h2>
 <p>緑は植物や森を思わせる色で、落ち着いた雰囲気があります。深い緑のマグカップやストールは、冬の装いや部屋になじみやすく、大人への贈り物にも選びやすい色です。いろあつめでは、イッタラ ティーマのハンターグリーンのマグカップ（¥3,850）や、グリーンのビッグフリンジストール（¥3,960）などがあります。派手すぎない色を贈りたいときは、緑が候補になります。</p>
 <h2>白は、清潔感があり合わせやすい色です</h2>
@@ -187,5 +200,6 @@ Amazonのアソシエイトとして、いろあつめは適格販売により�
   sync();
 })();
 </script>
+<div class="sticky-bar"><a href="../color/red.html"><span class="ball sm" style="background:#c73e2e"></span>赤の家具・雑貨を見る</a></div>
 </body>
 </html>
